@@ -1,38 +1,30 @@
-"use client";
-import { motion, useReducedMotion } from "framer-motion";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { ArrowUpRight } from "lucide-react";
 import portfolio from "@/data/portfolio";
+import styles from "./work.module.css";
 
 export default function Publications() {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <section id="publications" className="px-6 md:px-16 lg:px-24 py-28 md:py-36">
-      <div className="max-w-4xl mx-auto">
-        <SectionHeading eyebrow="Publications" heading="Things I've written" headingClass="mb-12" />
-
-        <div className="space-y-3">
-          {portfolio.publications.map((pub, i) => (
-            <motion.div
-              key={pub.title}
-              initial={prefersReduced ? {} : { opacity: 0, y: 20 }}
-              whileInView={prefersReduced ? {} : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-6 py-5 bg-white/[0.025] border border-white/[0.08] rounded-2xl"
-            >
-              <span className="text-indigo-400 font-mono text-xs shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p className="text-white/75 text-sm md:text-[15px] leading-snug flex-1">{pub.title}</p>
-              {pub.relatedProject && (
-                <span className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300/70 font-mono uppercase tracking-wide shrink-0 self-start sm:self-center">
-                  {pub.relatedProject}
-                </span>
-              )}
-            </motion.div>
-          ))}
-        </div>
+    <section id="publications" aria-labelledby="publications-heading" className={styles.writing}>
+      <div className={`${styles.container} ${styles.writingGrid}`}>
+        <header>
+          <h2 id="publications-heading" className={styles.heading}>Publications</h2>
+          <a href={portfolio.medium} className={styles.mediumLink}>
+            Medium profile <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </header>
+        <ul className={styles.readingList}>
+          {portfolio.publications.map((publication) => {
+            const related = portfolio.projects.find((project) => project.name === publication.relatedProject);
+            return (
+              <li key={publication.title}>
+                <h3>{publication.title}</h3>
+                {related && (
+                  <p>Related project <a href={related.link}>{related.name} <ArrowUpRight size={14} aria-hidden="true" /></a></p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

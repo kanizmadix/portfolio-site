@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import portfolio from "@/data/portfolio";
 
 function groupSkills() {
@@ -19,56 +16,33 @@ function groupSkills() {
 }
 
 export default function PaperMode() {
-  const [fadeStyle, setFadeStyle] = useState<{ opacity: number; transition: string }>({
-    opacity: 1,
-    transition: "none",
-  });
-
-  // Mode-switch entrance: a subtle fade, skipped entirely under
-  // prefers-reduced-motion. This lives outside the normal AnimatedSection
-  // tree, so it checks the media query directly.
-  useEffect(() => {
-    let reduced = false;
-    try {
-      reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch {
-      reduced = false;
-    }
-    if (reduced) {
-      // Triggers a CSS-transition-driven fade-in on mount; matchMedia is
-      // client-only so this can't run during the lazy useState initializer.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setFadeStyle({ opacity: 1, transition: "none" });
-      return;
-    }
-    setFadeStyle({ opacity: 0, transition: "none" });
-    const raf = requestAnimationFrame(() => {
-      setFadeStyle({ opacity: 1, transition: "opacity 0.4s ease" });
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   const skillGroups = groupSkills();
   const currentRole = portfolio.experience[0];
   const affiliationLine = currentRole
     ? `${currentRole.title}, ${currentRole.company} — ${portfolio.location}`
     : portfolio.location;
-  const footnoteLinks = [portfolio.email, portfolio.github, portfolio.linkedin, portfolio.medium].filter(
-    (v): v is string => !!v
-  );
+  const footnoteLinks = [
+    { label: portfolio.email, href: `mailto:${portfolio.email}` },
+    { label: "GitHub", href: portfolio.github },
+    { label: "LinkedIn", href: portfolio.linkedin },
+    { label: "Medium", href: portfolio.medium },
+  ].filter(({ href }) => href);
 
   return (
-    <div
-      className="fixed inset-0 z-40 overflow-y-auto"
-      style={{ ...fadeStyle, background: "#fdfdfb", color: "#161412" }}
-    >
-      <article className="mx-auto max-w-[680px] px-5 py-14 font-serif sm:px-10 sm:py-20">
+    <main aria-labelledby="paper-name" className="min-h-screen bg-[#f5f1e8] text-[#182722]">
+      <article className="mx-auto max-w-[46rem] px-5 py-12 font-serif sm:px-10 sm:py-20">
         <header className="mb-10 border-b border-black/10 pb-8 text-center">
-          <h1 className="text-[1.9rem] font-semibold tracking-tight sm:text-4xl">{portfolio.name}</h1>
+          <h1 id="paper-name" className="text-[1.9rem] font-semibold tracking-tight sm:text-4xl">{portfolio.name}</h1>
           <p className="mt-2 text-base italic opacity-75 sm:text-lg">{portfolio.role}</p>
-          <p className="mt-4 text-sm opacity-65">{affiliationLine}</p>
+          <p className="mt-4 text-sm text-[#565b54]">{affiliationLine}</p>
           {footnoteLinks.length > 0 && (
-            <p className="mt-2 break-words text-xs opacity-55">{footnoteLinks.join(" · ")}</p>
+            <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 text-sm text-[#69402b]">
+              {footnoteLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <a className="inline-flex min-h-10 items-center underline underline-offset-4" href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
           )}
         </header>
 
@@ -96,7 +70,7 @@ export default function PaperMode() {
               <h3 className="text-[15px] font-semibold">
                 2.{i + 1} {exp.title}, {exp.company}
               </h3>
-              <p className="mb-2 text-xs italic opacity-60">
+              <p className="mb-2 text-xs italic text-[#565b54]">
                 {exp.period} · {exp.location} · {exp.type}
               </p>
               <ul className="list-disc space-y-1 pl-5 text-[15px] leading-relaxed">
@@ -113,7 +87,7 @@ export default function PaperMode() {
           <ol className="space-y-2 text-[15px] leading-relaxed">
             {portfolio.publications.map((pub, i) => (
               <li key={pub.title} className="flex gap-2">
-                <span className="shrink-0 opacity-50">[{i + 1}]</span>
+                <span className="shrink-0 text-[#565b54]">[{i + 1}]</span>
                 <span>
                   {pub.title}
                   {pub.relatedProject ? ` — related work: ${pub.relatedProject}` : ""}
@@ -145,6 +119,6 @@ export default function PaperMode() {
           </ul>
         </section>
       </article>
-    </div>
+    </main>
   );
 }

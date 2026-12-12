@@ -17,28 +17,18 @@ npm run dev   # http://localhost:3000
 
 ## Swapping your photo
 
-Replace `/public/hero.png` with any image — keep the filename or update the `src` prop in `sections/Hero.tsx` (the `<Image src="/hero.png" …>` line). Portrait crops work best (`object-cover object-top`).
+The cover uses `public/kanishk.webp`. Update the portrait and its alt text in `sections/Hero.tsx`, and update `public/og.png` for social sharing.
 
 ## Editing your content
 
-**All personal data lives in `data/portfolio.ts`** — one file, fully typed. Edit there to update:
+Edit `data/portfolio.ts` to update professional details, projects, publications, experience, education and credentials. The editorial view, search index and downloadable résumé use this file. The production build regenerates the static résumé, sitemap and crawler files.
 
-| Key | What it controls |
-|---|---|
-| `name`, `role`, `tagline`, `bio` | Hero text and About bio |
-| `email`, `github`, `linkedin` | Nav "Hire me" link + Contact cards |
-| `skills[]` | Skill pills — set `category` for colour-coding |
-| `projects[]` | Project cards — `link` goes to repo or live demo |
-| `experience[]` | Timeline entries |
-| `certifications[]` | Cert badges in the About panel |
-| `education` | Education card in About |
+## Release checks
 
-Contact cards derive their visible label from the URL, so `github` and `linkedin` only need the full profile URL. Leave either one empty and its card is dropped instead of rendering a dead link.
+```bash
+npm run lint
+npx tsc --noEmit
+GITHUB_PAGES=true npm run build
+```
 
-## Phase 2 — Scroll image sequence
-
-See the comment block at the bottom of `sections/Hero.tsx`. In short:
-
-1. Export JPEG frames to `/public/sequence/frame-001.jpg`, `frame-002.jpg`, …
-2. Implement the `useScroll` / `useTransform` frame-index logic described in the comment.
-3. Make the section taller (200–300 vh) to control playback speed.
+The Pages workflow builds the static export with the `/portfolio-site` base path. The header switches between Editorial, Paper and Terminal views. In Editorial, open search from the header or with Cmd/Ctrl+K.

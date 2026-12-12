@@ -3,10 +3,11 @@
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import {
   Brain,
   ChevronDown,
@@ -61,19 +62,17 @@ const KIND_ICON: Record<ArchNodeKind, LucideIcon> = {
   response: CheckCircle2,
 };
 
-// Brand accent per node kind, drawn from the site's existing palette.
+// Warm and cool tints distinguish node roles on the dark diagram surface.
 const KIND_COLOR: Record<ArchNodeKind, string> = {
-  client: "#ededed",
-  interface: "#a78bfa",
-  api: "#818cf8",
-  model: "#22d3ee",
-  storage: "#a78bfa",
-  stream: "#22d3ee",
-  compute: "#818cf8",
-  response: "#22d3ee",
+  client: "#f4efdf",
+  interface: "#efc6a6",
+  api: "#e4ad88",
+  model: "#bdd6b6",
+  storage: "#efc6a6",
+  stream: "#bdd6b6",
+  compute: "#e4ad88",
+  response: "#bdd6b6",
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface ArchitectureDiagramProps {
   project: Project;
@@ -82,6 +81,7 @@ interface ArchitectureDiagramProps {
 
 export default function ArchitectureDiagram({ project, onClose }: ArchitectureDiagramProps) {
   const prefersReduced = useReducedMotion();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const architecture = useMemo(() => deriveArchitecture(project), [project]);
 
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -113,46 +113,39 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
   }, [isDesktop, xyflow]);
 
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    dialog.showModal();
     return () => {
-      document.body.style.overflow = prevOverflow;
+      dialog.close();
+      document.documentElement.style.overflow = previousOverflow;
     };
   }, []);
 
   const selectedNode = architecture.nodes.find((n) => n.id === selectedNodeId) ?? null;
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-8">
-      <div
-        className="absolute inset-0 bg-[rgba(10,10,10,0.92)] backdrop-blur-md"
-        onMouseDown={onClose}
-        aria-hidden="true"
-      />
-
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${project.name} architecture diagram`}
-        initial={prefersReduced ? undefined : { opacity: 0, y: 20, scale: 0.97 }}
-        animate={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.4, ease: EASE }}
-        className="relative w-full max-w-5xl max-h-[85vh] bg-[rgba(10,10,10,0.92)] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
-      >
+    <dialog
+      ref={dialogRef}
+      aria-label={`${project.name} architecture diagram`}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90dvh] overflow-y-auto border border-[#829080] bg-[#20352c] text-[#faf3e8] backdrop:bg-[#14241eee]"
+    >
+      <div>
         <header className="flex items-start justify-between gap-4 px-5 md:px-7 py-5 border-b border-white/[0.07] shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-indigo-400 font-mono mb-1">
+            <p className="text-[11px] tracking-[0.2em] uppercase text-[#ebbb95] font-mono mb-1">
               Architecture
             </p>
-            <h3 className="text-lg md:text-xl font-semibold gradient-text truncate">
+            <h3 className="text-lg md:text-xl font-serif leading-tight">
               {project.name}
             </h3>
           </div>
@@ -160,7 +153,7 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
             type="button"
             onClick={onClose}
             aria-label="Close architecture diagram"
-            className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/[0.04] border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-colors duration-200"
+            className="shrink-0 w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.04] border border-white/10 text-white/85 hover:text-white hover:border-white/70 transition-colors duration-200"
           >
             <X size={16} />
           </button>
@@ -184,7 +177,7 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
                 onSelectNode={setSelectedNodeId}
               />
             ) : (
-              <div className="h-full flex items-center justify-center text-white/30 text-sm font-mono">
+              <div className="h-full flex items-center justify-center text-white/70 text-sm font-mono">
                 Loading diagram…
               </div>
             )
@@ -193,7 +186,7 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
           )}
 
           {selectedNode && isDesktop && (
-            <div className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-72 bg-[#111114]/95 border border-white/10 rounded-xl p-4 backdrop-blur-sm shadow-lg">
+            <div className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-72 bg-[#17291f] border border-white/10 rounded-sm p-4 shadow-lg">
               <div className="flex items-center justify-between gap-3 mb-1.5">
                 <span className="text-xs font-mono text-white/85 font-semibold">
                   {selectedNode.label}
@@ -202,17 +195,17 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
                   type="button"
                   onClick={() => setSelectedNodeId(null)}
                   aria-label="Close note"
-                  className="text-white/40 hover:text-white/80 transition-colors duration-200"
+                  className="grid h-8 w-8 place-items-center text-white/85 hover:text-white"
                 >
                   <X size={13} />
                 </button>
               </div>
-              <p className="text-xs text-white/55 leading-relaxed">{selectedNode.note}</p>
+              <p className="text-xs text-white/85 leading-relaxed">{selectedNode.note}</p>
             </div>
           )}
         </div>
-      </motion.div>
-    </div>
+      </div>
+    </dialog>
   );
 }
 
@@ -258,27 +251,38 @@ function DesktopDiagram({
           connectable: false,
           style: {
             background: isSelected ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.03)",
-            border: `1px solid ${isSelected ? color : "rgba(255,255,255,0.09)"}`,
-            borderRadius: 14,
+            border: `1px solid ${isSelected ? color : "rgba(255,255,255,0.45)"}`,
+            borderRadius: 3,
             padding: "10px 12px",
             width: NODE_WIDTH,
             boxShadow: isSelected ? `0 0 26px ${color}40` : "none",
-            transition: "border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease",
+
+            pointerEvents: "auto",
             cursor: "pointer",
           },
+          focusable: false,
+          deletable: false,
           data: {
             label: (
-              <div className="flex items-center gap-2 pointer-events-none">
+              <button
+                type="button"
+                className="nodrag nopan flex w-full cursor-pointer items-center gap-2"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectNode(isSelected ? null : n.id);
+                }}
+                aria-expanded={isSelected}
+              >
                 <Icon size={14} color={color} strokeWidth={2} className="shrink-0" />
                 <span className="font-mono text-[11px] leading-tight text-white/85 text-left">
                   {n.label}
                 </span>
-              </div>
+              </button>
             ),
           },
         } satisfies FlowNode;
       }),
-    [archNodes, selectedNodeId, Position]
+    [archNodes, selectedNodeId, Position, onSelectNode]
   );
 
   const edges: RFEdge[] = useMemo(
@@ -307,8 +311,9 @@ function DesktopDiagram({
       edgeTypes={edgeTypes}
       nodesDraggable={false}
       nodesConnectable={false}
-      nodesFocusable
-      elementsSelectable
+      nodesFocusable={false}
+      elementsSelectable={false}
+      aria-label="Project architecture"
       panOnScroll
       zoomOnDoubleClick={false}
       proOptions={{ hideAttribution: true }}
@@ -316,13 +321,13 @@ function DesktopDiagram({
       fitViewOptions={{ padding: 0.3 }}
       minZoom={0.35}
       maxZoom={1.5}
-      onNodeClick={(_, node) => onSelectNode(node.id === selectedNodeId ? null : node.id)}
       onPaneClick={() => onSelectNode(null)}
     >
       <Background color="rgba(255,255,255,0.06)" gap={24} size={1} />
       <Controls
         showInteractive={false}
-        className="!bg-[#111114] !border !border-white/10 !shadow-none !fill-white/60 [&_button]:!bg-transparent [&_button]:!border-white/10 [&_button]:!text-white/60 [&_button:hover]:!bg-white/5"
+        fitViewOptions={{ duration: prefersReduced ? 0 : 200 }}
+        className="!bg-[#17291f] !border !border-white/10 !shadow-none !fill-white/60 [&_button]:!bg-transparent [&_button]:!border-white/10 [&_button]:!text-white/85 [&_button:hover]:!bg-white/5"
       />
     </ReactFlow>
   );
@@ -353,13 +358,13 @@ function makeFlowEdge(getBezierPath: typeof GetBezierPathFn, animate: boolean) {
         <path
           d={path}
           fill="none"
-          stroke="rgba(255,255,255,0.16)"
+          stroke="rgba(255,255,255,0.45)"
           strokeWidth={1.4}
           style={style}
           markerEnd={markerEnd}
         />
         {animate && (
-          <circle r={2.6} fill="#22d3ee" opacity={0.9}>
+          <circle r={2.6} fill="#bdd6b6" opacity={0.9}>
             <animateMotion dur="3.4s" repeatCount="indefinite" path={path} />
           </circle>
         )}
@@ -397,14 +402,14 @@ function MobileStepList({ nodes }: { nodes: ArchNode[] }) {
                 <Icon size={15} color={color} />
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block text-[10px] text-white/35 font-mono">
+                <span className="block text-[10px] text-white/70 font-mono">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="block text-sm font-medium text-white/90 truncate">{n.label}</span>
               </span>
             </button>
             {isOpen && (
-              <p className="pl-12 pb-3 pr-2 text-xs text-white/55 leading-relaxed">{n.note}</p>
+              <p className="pl-12 pb-3 pr-2 text-xs text-white/85 leading-relaxed">{n.note}</p>
             )}
             {!isLast && (
               <div className="flex items-center pl-[7px]">

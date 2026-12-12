@@ -36,14 +36,12 @@ interface GraphLink {
   target: string;
 }
 
-// Per-type palette (brand accents + a couple of muted tones for the less
-// central node types) — distinct per TYPE, not per individual skill color.
 const TYPE_COLOR: Record<NodeType, string> = {
-  skill: "#6366f1", // indigo
-  project: "#22d3ee", // cyan
-  certification: "#a78bfa", // purple (muted)
-  publication: "#f472b6", // muted pink
-  experience: "#facc15", // muted amber
+  skill: "#89b5a8",
+  project: "#e99864",
+  certification: "#f0d293",
+  publication: "#beaaec",
+  experience: "#9cc7ee",
 };
 
 const TYPE_LABEL: Record<NodeType, string> = {
@@ -151,7 +149,9 @@ export default function KnowledgeGraph() {
   const [highlight, setHighlight] = useState<Set<string>>(new Set());
   const [hoverId, setHoverId] = useState<string | null>(null);
 
-  const { nodes, links } = useMemo(() => buildGraph(), []);
+  const graphData = useMemo(() => buildGraph(), []);
+  const { nodes, links } = graphData;
+  const [selectedId, setSelectedId] = useState("");
 
   // Adjacency map for neighbor highlighting on hover/click.
   const neighbors = useMemo(() => {
@@ -224,8 +224,8 @@ export default function KnowledgeGraph() {
   const handleEngineStop = useCallback(() => {
     const isConnected = (node: NodeObject<GraphNode>) =>
       (neighbors.get(node.id as string)?.size ?? 0) > 0;
-    fgRef.current?.zoomToFit(400, 64, isConnected);
-  }, [neighbors]);
+    fgRef.current?.zoomToFit(prefersReduced ? 0 : 400, 64, isConnected);
+  }, [neighbors, prefersReduced]);
 
   const handleNodeClick = useCallback(
     (node: NodeObject<GraphNode>) => {
@@ -288,7 +288,7 @@ export default function KnowledgeGraph() {
       // and turned the graph into unreadable text soup.
       if (!dimmed && highlight.has(node.id as string)) {
         const fontSize = Math.max(10, 11 / globalScale);
-        ctx.font = `${fontSize}px var(--font-geist-sans, sans-serif)`;
+        ctx.font = `${fontSize}px sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillStyle = "rgba(237,237,237,0.85)";
@@ -300,13 +300,16 @@ export default function KnowledgeGraph() {
 
   // More vertical room on desktop where there's width to spare; still
   // generous (not cramped) on mobile.
-  const graphHeight = width > 0 && width < 640 ? 520 : 680;
+  const graphHeight = width > 0 && width < 640 ? 340 : 490;
+  const selectedNode = nodes.find((node) => node.id === selectedId);
+  const connectedNodes = nodes.filter((node) => neighbors.get(selectedId)?.has(node.id));
 
   return (
     <div>
       <div
         ref={containerRef}
-        className="relative w-full rounded-2xl overflow-hidden"
+        aria-hidden="true"
+        className="relative w-full overflow-hidden"
         style={{
           height: graphHeight,
           background: "rgba(255,255,255,0.025)",
@@ -316,7 +319,7 @@ export default function KnowledgeGraph() {
         {width > 0 && (
           <ForceGraph2D
             ref={fgRef}
-            graphData={{ nodes, links }}
+            graphData={graphData}
             width={width}
             height={graphHeight}
             backgroundColor="rgba(0,0,0,0)"
@@ -326,11 +329,12 @@ export default function KnowledgeGraph() {
             nodeCanvasObject={nodeCanvasObject}
             linkColor={linkColor}
             linkWidth={linkWidth}
-            onNodeHover={(node) => setActive(node ? ((node.id as string) ?? null) : null)}
+            onNodeHover={(node) => setActive(node ? String(node.id) : selectedId || null)}
             onNodeClick={handleNodeClick}
-            onBackgroundClick={() => setActive(null)}
+            onBackgroundClick={() => { setSelectedId(""); setActive(null); }}
             onEngineStop={handleEngineStop}
-            cooldownTicks={150}
+            warmupTicks={prefersReduced ? 150 : 0}
+            cooldownTicks={prefersReduced ? 0 : 150}
             linkDirectionalParticles={0}
           />
         )}
@@ -344,16 +348,48 @@ export default function KnowledgeGraph() {
               className="w-2.5 h-2.5 rounded-full flex-shrink-0"
               style={{ background: TYPE_COLOR[type] }}
             />
-            <span className="text-[11px] text-white/45 font-medium">{TYPE_LABEL[type]}</span>
+            <span className="text-xs text-[#e3e7dc] font-medium">{TYPE_LABEL[type]}</span>
           </div>
         ))}
       </div>
 
-      <p className="text-[11px] text-white/30 mt-3 font-mono">
+      <p className="text-sm text-[#d3d7c9] mt-3">
         {hoverId
           ? "Click a project node to jump to Projects."
           : "Hover or click a node to trace its connections — drag to rearrange, scroll to zoom."}
       </p>
+      <label className="mt-5 flex flex-col gap-2 text-sm font-medium" htmlFor="graph-node">
+        Explore connections
+        <select
+          id="graph-node"
+          className="w-full max-w-lg min-h-11 border border-[#8e9f93] bg-[#182722] px-2 py-1 text-[#f5f1e8]"
+          value={selectedId}
+          onChange={(event) => {
+            setSelectedId(event.target.value);
+            setActive(event.target.value || null);
+          }}
+        >
+          <option value="">Choose a node</option>
+          {nodes.map((node) => (
+            <option key={node.id} value={node.id}>{TYPE_LABEL[node.type]} · {node.label}</option>
+          ))}
+        </select>
+      </label>
+      {selectedNode && (
+        <div className="mt-3 space-y-2 text-sm text-[#e3e7dc]">
+          <p aria-live="polite">
+            {connectedNodes.length} {connectedNodes.length === 1 ? "connection" : "connections"} for {selectedNode.label}
+          </p>
+          {connectedNodes.length > 0 && (
+            <ul className="list-disc pl-5">
+              {connectedNodes.map((node) => <li key={node.id}>{node.label}</li>)}
+            </ul>
+          )}
+          {selectedNode.type === "project" && (
+            <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="#projects">View projects</a>
+          )}
+        </div>
+      )}
     </div>
   );
 }

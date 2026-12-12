@@ -201,12 +201,7 @@ export default function TerminalMode() {
   const prefersReduced = useReducedMotion();
   const nextId = useRef(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  const [fadeStyle, setFadeStyle] = useState<{ opacity: number; transition: string }>({
-    opacity: 1,
-    transition: "none",
-  });
   const [entries, setEntries] = useState<Entry[]>(() => [
     { id: -1, kind: "banner", text: `Portfolio Terminal — type 'help' to get started.` },
   ]);
@@ -215,37 +210,9 @@ export default function TerminalMode() {
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
 
-  // Mode-switch entrance: a subtle fade, skipped entirely under
-  // prefers-reduced-motion. This lives outside the normal AnimatedSection
-  // tree, so it checks the media query directly.
-  useEffect(() => {
-    let reduced = false;
-    try {
-      reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch {
-      reduced = false;
-    }
-    if (reduced) {
-      // Triggers a CSS-transition-driven fade-in on mount; matchMedia is
-      // client-only so this can't run during the lazy useState initializer.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setFadeStyle({ opacity: 1, transition: "none" });
-      return;
-    }
-    setFadeStyle({ opacity: 0, transition: "none" });
-    const raf = requestAnimationFrame(() => {
-      setFadeStyle({ opacity: 1, transition: "opacity 0.4s ease" });
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
   }, [entries]);
-
-  useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
 
   const appendEntry = useCallback((kind: Entry["kind"], text: string) => {
     nextId.current += 1;
@@ -309,37 +276,40 @@ export default function TerminalMode() {
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        submit();
-      } else if (e.key === "ArrowUp") {
+      if (e.nativeEvent.isComposing) return;
+      if (e.key === "ArrowUp") {
         e.preventDefault();
         navigateHistory(-1);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
         navigateHistory(1);
-      } else if (e.key === "Tab") {
-        e.preventDefault();
-        setInputValue((current) => completeInput(current));
+      } else if (e.key === "Tab" && !e.shiftKey && inputValue.trim()) {
+        const completion = completeInput(inputValue);
+        if (completion && completion !== inputValue) {
+          e.preventDefault();
+          setInputValue(completion);
+        }
       }
     },
-    [submit, navigateHistory]
+    [inputValue, navigateHistory]
   );
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex flex-col bg-[#0a0a0a] font-mono text-[13px] text-[#ededed] sm:text-sm"
-      style={fadeStyle}
-      onClick={() => inputRef.current?.focus()}
+    <main
+      aria-labelledby="terminal-title"
+      className="flex h-[calc(100dvh-var(--mast-height))] min-h-64 flex-col bg-[#15251f] font-mono text-sm text-[#f5f1e8]"
     >
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3 text-xs text-white/40">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#6366f1]/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#a78bfa]/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#22d3ee]/70" />
-        <span className="ml-2">{PROMPT_HOST} — terminal</span>
+      <div className="border-b border-[#647468] px-5 py-4 sm:px-8">
+        <h1 id="terminal-title" className="text-base text-[#edc594]">{PROMPT_HOST} — terminal</h1>
       </div>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4">
+      <div
+        ref={scrollRef}
+        role="log"
+        aria-label="Command history and output"
+        tabIndex={0}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 leading-relaxed [overflow-wrap:anywhere] sm:px-8"
+      >
         {entries.map((entry) => (
           <motion.div
             key={entry.id}
@@ -350,12 +320,12 @@ export default function TerminalMode() {
           >
             {entry.kind === "input" ? (
               <div>
-                <span className="text-cyan-400">{PROMPT_HOST}</span>
-                <span className="text-white/40">:~$ </span>
+                <span className="text-[#afd6be]">{PROMPT_HOST}</span>
+                <span className="text-[#bcc8b9]">:~$ </span>
                 <span>{entry.text}</span>
               </div>
             ) : (
-              <pre className={`whitespace-pre-wrap font-mono ${entry.kind === "banner" ? "text-white/40" : "text-[#ededed]/90"}`}>
+              <pre className={`whitespace-pre-wrap font-mono ${entry.kind === "banner" ? "text-[#bcc8b9]" : "text-[#f5f1e8]"}`}>
                 {entry.text}
               </pre>
             )}
@@ -363,25 +333,31 @@ export default function TerminalMode() {
         ))}
       </div>
 
-      {/* Extra bottom padding on narrow viewports reserves room for the
-          fixed ThemeSwitcher pill (bottom-right, layout.tsx) so it doesn't
-          sit on top of the input row's tap/click target. */}
-      <div className="border-t border-white/10 px-4 py-3 pb-16 sm:pb-3">
-        <label className="flex items-center gap-2">
-          <span className="text-cyan-400 shrink-0">{PROMPT_HOST}</span>
-          <span className="text-white/40 shrink-0">:~$</span>
+      <form
+        className="border-t border-[#647468] px-5 py-3 sm:px-8"
+        onSubmit={(event) => { event.preventDefault(); submit(); }}
+      >
+        <div className="flex items-center gap-2">
+          <label htmlFor="terminal-command" className="shrink-0 text-[#afd6be]">
+            <span className="hidden sm:inline">{PROMPT_HOST}</span>:~$
+          </label>
           <input
-            ref={inputRef}
+            id="terminal-command"
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            onChange={(event) => setInputValue(event.target.value)}
             onKeyDown={handleKeyDown}
             spellCheck={false}
             autoComplete="off"
+            autoCapitalize="none"
+            enterKeyHint="go"
             aria-label="Terminal command input"
-            className="flex-1 bg-transparent outline-none text-[#ededed] caret-[#818cf8] min-w-0"
+            className="min-h-11 min-w-0 flex-1 bg-transparent px-2 text-base text-[#f5f1e8] caret-[#edc594] focus-visible:outline-2 focus-visible:outline-[#edc594]"
           />
-        </label>
-      </div>
-    </div>
+          <button type="submit" className="min-h-11 cursor-pointer border border-[#9caf9d] px-4 text-[#f5f1e8] hover:bg-[#2a4034]">
+            Run
+          </button>
+        </div>
+      </form>
+    </main>
   );
 }

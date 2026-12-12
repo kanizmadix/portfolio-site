@@ -1,4 +1,6 @@
 "use client";
+
+import dynamic from "next/dynamic";
 import Nav from "@/components/Nav";
 import Hero from "@/sections/Hero";
 import About from "@/sections/About";
@@ -7,39 +9,32 @@ import Projects from "@/sections/Projects";
 import Publications from "@/sections/Publications";
 import Experience from "@/sections/Experience";
 import Contact from "@/sections/Contact";
-import Marquee from "@/components/ui/Marquee";
-import TerminalMode from "@/components/modes/TerminalMode";
-import PaperMode from "@/components/modes/PaperMode";
+import CommandPalette from "@/components/ui/CommandPalette";
 import { useThemeMode } from "@/lib/theme-context";
 
-const techStack = [
-  "Python", "LLM Pipelines", "RAG Systems", "AWS Bedrock",
-  "FastAPI", "Vector Databases", "Prompt Engineering", "AI Agents",
-  "PyTorch", "TensorFlow", "Docker", "FAISS", "Intelligent Document Processing",
-];
+const TerminalMode = dynamic(() => import("@/components/modes/TerminalMode"));
+const PaperMode = dynamic(() => import("@/components/modes/PaperMode"));
 
 export default function Home() {
   const { mode } = useThemeMode();
-
-  if (mode === "terminal") return <TerminalMode />;
-  if (mode === "paper") return <PaperMode />;
-
   return (
-    <main className="bg-[#0a0a0a] min-h-screen text-white">
+    <>
+      <a className="skip-link" href="#content">Skip to content</a>
       <Nav />
-      <Hero />
-
-      {/* Marquee divider — scrolling tech stack strip */}
-      <div className="py-6 border-y border-white/[0.06]">
-        <Marquee items={techStack} duration={35} />
+      <div id="content" tabIndex={-1}>
+        {mode === "terminal" ? <TerminalMode /> : mode === "paper" ? <PaperMode /> : (
+          <main>
+            <Hero />
+            <Projects />
+            <About />
+            <Experience />
+            <Skills />
+            <Publications />
+            <Contact />
+            <CommandPalette />
+          </main>
+        )}
       </div>
-
-      <About />
-      <Skills />
-      <Projects />
-      <Publications />
-      <Experience />
-      <Contact />
-    </main>
+    </>
   );
 }
