@@ -37,11 +37,11 @@ interface GraphLink {
 }
 
 const TYPE_COLOR: Record<NodeType, string> = {
-  skill: "#89b5a8",
-  project: "#e99864",
-  certification: "#f0d293",
-  publication: "#beaaec",
-  experience: "#9cc7ee",
+  skill: "#c4adff",
+  project: "#ff957c",
+  certification: "#f2d493",
+  publication: "#89cbb1",
+  experience: "#87baf2",
 };
 
 const TYPE_LABEL: Record<NodeType, string> = {
@@ -229,7 +229,9 @@ export default function KnowledgeGraph() {
 
   const handleNodeClick = useCallback(
     (node: NodeObject<GraphNode>) => {
-      setActive((node.id as string) ?? null);
+      const id = String(node.id);
+      setSelectedId(id);
+      setActive(id);
       if (node.type === "project") {
         document.getElementById("projects")?.scrollIntoView({
           behavior: prefersReduced ? "auto" : "smooth",
@@ -250,11 +252,11 @@ export default function KnowledgeGraph() {
 
   const linkColor = useCallback(
     (link: LinkObject<GraphNode, GraphLink>) => {
-      if (highlight.size === 0) return "rgba(255,255,255,0.15)";
+      if (highlight.size === 0) return "rgba(196,173,255,0.35)";
       const s = endpointId(link.source as LinkEndpoint);
       const t = endpointId(link.target as LinkEndpoint);
       const active = highlight.has(s) && highlight.has(t);
-      return active ? "rgba(255,255,255,0.55)" : "rgba(255,255,255,0.04)";
+      return active ? "rgba(225,212,255,0.8)" : "rgba(255,255,255,0.04)";
     },
     [highlight]
   );
@@ -291,7 +293,11 @@ export default function KnowledgeGraph() {
         ctx.font = `${fontSize}px sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-        ctx.fillStyle = "rgba(237,237,237,0.85)";
+        ctx.lineWidth = 3 / globalScale;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#0c0c11";
+        ctx.strokeText(node.label, x, y + radius + 2);
+        ctx.fillStyle = "#f6f5fb";
         ctx.fillText(node.label, x, y + radius + 2);
       }
     },
@@ -309,11 +315,11 @@ export default function KnowledgeGraph() {
       <div
         ref={containerRef}
         aria-hidden="true"
-        className="relative w-full overflow-hidden"
+        className="relative w-full overflow-hidden rounded-xl"
         style={{
           height: graphHeight,
-          background: "rgba(255,255,255,0.025)",
-          border: "1px solid rgba(255,255,255,0.08)",
+          background: "#0c0c11",
+          border: "1px solid #393744",
         }}
       >
         {width > 0 && (
@@ -348,12 +354,12 @@ export default function KnowledgeGraph() {
               className="w-2.5 h-2.5 rounded-full flex-shrink-0"
               style={{ background: TYPE_COLOR[type] }}
             />
-            <span className="text-xs text-[#e3e7dc] font-medium">{TYPE_LABEL[type]}</span>
+            <span className="text-xs text-[#f6f5fb] font-medium">{TYPE_LABEL[type]}</span>
           </div>
         ))}
       </div>
 
-      <p className="text-sm text-[#d3d7c9] mt-3">
+      <p className="text-sm text-[#b4b2c4] mt-3">
         {hoverId
           ? "Click a project node to jump to Projects."
           : "Hover or click a node to trace its connections — drag to rearrange, scroll to zoom."}
@@ -362,7 +368,7 @@ export default function KnowledgeGraph() {
         Explore connections
         <select
           id="graph-node"
-          className="w-full max-w-lg min-h-11 border border-[#8e9f93] bg-[#182722] px-2 py-1 text-[#f5f1e8]"
+          className="w-full max-w-lg min-h-11 rounded-lg border border-[#766b88] bg-[#17171e] px-2 py-1 text-[#f6f5fb]"
           value={selectedId}
           onChange={(event) => {
             setSelectedId(event.target.value);
@@ -376,7 +382,7 @@ export default function KnowledgeGraph() {
         </select>
       </label>
       {selectedNode && (
-        <div className="mt-3 space-y-2 text-sm text-[#e3e7dc]">
+        <div className="mt-3 space-y-2 text-sm text-[#f6f5fb]">
           <p aria-live="polite">
             {connectedNodes.length} {connectedNodes.length === 1 ? "connection" : "connections"} for {selectedNode.label}
           </p>

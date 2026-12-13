@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useReducedMotion } from "framer-motion";
 import {
+  ArrowUpRight,
   Brain,
   ChevronDown,
   CheckCircle2,
@@ -62,17 +63,7 @@ const KIND_ICON: Record<ArchNodeKind, LucideIcon> = {
   response: CheckCircle2,
 };
 
-// Warm and cool tints distinguish node roles on the dark diagram surface.
-const KIND_COLOR: Record<ArchNodeKind, string> = {
-  client: "#f4efdf",
-  interface: "#efc6a6",
-  api: "#e4ad88",
-  model: "#bdd6b6",
-  storage: "#efc6a6",
-  stream: "#bdd6b6",
-  compute: "#e4ad88",
-  response: "#bdd6b6",
-};
+const ACCENT = "#c4adff";
 
 interface ArchitectureDiagramProps {
   project: Project;
@@ -124,6 +115,12 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
     };
   }, []);
 
+  function dismiss() {
+    // Restore native dialog focus while the trigger and dialog are still mounted.
+    dialogRef.current?.close();
+    onClose();
+  }
+
   const selectedNode = architecture.nodes.find((n) => n.id === selectedNodeId) ?? null;
 
   return (
@@ -132,40 +129,50 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
       aria-label={`${project.name} architecture diagram`}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        dismiss();
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) dismiss();
       }}
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90dvh] overflow-y-auto border border-[#829080] bg-[#20352c] text-[#faf3e8] backdrop:bg-[#14241eee]"
+      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90dvh] overflow-y-auto border rounded-xl border-[#4b4658] bg-[#0c0c11] text-[#f7f6fb] backdrop:bg-[#09090de8]"
     >
       <div>
-        <header className="flex items-start justify-between gap-4 px-5 md:px-7 py-5 border-b border-white/[0.07] shrink-0">
+        <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/15 bg-[#0c0c11] px-5 py-4 md:px-7">
           <div className="min-w-0">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#ebbb95] font-mono mb-1">
-              Architecture
-            </p>
-            <h3 className="text-lg md:text-xl font-serif leading-tight">
-              {project.name}
-            </h3>
+            <p className="mb-1 font-mono text-[11px] tracking-[.14em] text-[#c4adff] uppercase">Project architecture</p>
+            <h2 className="text-xl leading-tight font-medium tracking-tight sm:text-2xl">{project.name}</h2>
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismiss}
             aria-label="Close architecture diagram"
-            className="shrink-0 w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.04] border border-white/10 text-white/85 hover:text-white hover:border-white/70 transition-colors duration-200"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/90 hover:border-[#c4adff] hover:text-[#c4adff]"
           >
-            <X size={16} />
+            <X size={18} aria-hidden="true" />
           </button>
         </header>
 
+        <div className="px-5 pt-5 md:px-7">
+          <p className="max-w-[78ch] text-sm leading-relaxed text-[#e2e0e9] sm:text-base">{project.description}</p>
+          <ul aria-label="Technologies" className="mt-3 flex list-none flex-wrap gap-1.5">
+            {project.tech.map((technology) => (
+              <li key={technology} className="rounded-md border border-[#3b3746] px-2 py-1 font-mono text-xs text-[#dcd6e9]">
+                {technology}
+              </li>
+            ))}
+          </ul>
+          <a href={project.link} className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-[#c4adff] underline decoration-[#81759d] underline-offset-4 hover:text-white">
+            {project.link.startsWith("https://github.com/") ? "View repository" : "View project"}
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
         {/* React Flow needs a parent with a *definite* pixel height to measure
             against. `flex-1` computes flex-basis:0%, which — since the
             ancestor dialog only has max-h (a cap, not a definite size) and
             so has no free space to distribute — wins over an explicit height
             and resolves this to 0px. A plain fixed height (no flex-grow)
             sidesteps that entirely. */}
-        <div className="relative h-[52vh] md:h-[58vh]">
+        <div className="relative mt-2 border-t border-white/15 bg-[#121218] md:h-[clamp(15rem,38vh,24rem)]">
           {isDesktop ? (
             xyflow ? (
               <DesktopDiagram
@@ -186,7 +193,7 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
           )}
 
           {selectedNode && isDesktop && (
-            <div className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-72 bg-[#17291f] border border-white/10 rounded-sm p-4 shadow-lg">
+            <div className="absolute right-3 bottom-3 w-[min(24rem,80%)] rounded-md border border-[#595064] bg-[#1c1924] px-4 py-2.5 text-[#f7f6fb] shadow-lg">
               <div className="flex items-center justify-between gap-3 mb-1.5">
                 <span className="text-xs font-mono text-white/85 font-semibold">
                   {selectedNode.label}
@@ -200,7 +207,7 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
                   <X size={13} />
                 </button>
               </div>
-              <p className="text-xs text-white/85 leading-relaxed">{selectedNode.note}</p>
+              <p role="status" className="text-sm leading-relaxed text-[#dedbe8]">{selectedNode.note}</p>
             </div>
           )}
         </div>
@@ -222,8 +229,8 @@ interface DesktopDiagramProps {
   onSelectNode: (id: string | null) => void;
 }
 
-const NODE_SPACING_X = 232;
-const NODE_WIDTH = 168;
+const NODE_SPACING_X = 200;
+const NODE_WIDTH = 154;
 
 function DesktopDiagram({
   mod,
@@ -233,13 +240,12 @@ function DesktopDiagram({
   selectedNodeId,
   onSelectNode,
 }: DesktopDiagramProps) {
-  const { ReactFlow, Background, Controls, Position, getBezierPath } = mod;
+  const { ReactFlow, Background, Controls, MarkerType, Position, getBezierPath } = mod;
 
   const nodes: FlowNode[] = useMemo(
     () =>
       archNodes.map((n, i) => {
         const Icon = KIND_ICON[n.kind];
-        const color = KIND_COLOR[n.kind];
         const isSelected = n.id === selectedNodeId;
         return {
           id: n.id,
@@ -250,13 +256,11 @@ function DesktopDiagram({
           draggable: false,
           connectable: false,
           style: {
-            background: isSelected ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.03)",
-            border: `1px solid ${isSelected ? color : "rgba(255,255,255,0.45)"}`,
-            borderRadius: 3,
-            padding: "10px 12px",
+            background: isSelected ? "#30263f" : "#1a1921",
+            border: `1px solid ${isSelected ? ACCENT : "#6c647d"}`,
+            borderRadius: 8,
+            padding: 0,
             width: NODE_WIDTH,
-            boxShadow: isSelected ? `0 0 26px ${color}40` : "none",
-
             pointerEvents: "auto",
             cursor: "pointer",
           },
@@ -266,15 +270,15 @@ function DesktopDiagram({
             label: (
               <button
                 type="button"
-                className="nodrag nopan flex w-full cursor-pointer items-center gap-2"
+                className="nodrag nopan flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5"
                 onClick={(event) => {
                   event.stopPropagation();
                   onSelectNode(isSelected ? null : n.id);
                 }}
                 aria-expanded={isSelected}
               >
-                <Icon size={14} color={color} strokeWidth={2} className="shrink-0" />
-                <span className="font-mono text-[11px] leading-tight text-white/85 text-left">
+                <Icon size={14} color={ACCENT} strokeWidth={2} className="shrink-0" />
+                <span className="text-left font-mono text-[13px] leading-tight text-[#f7f6fb]">
                   {n.label}
                 </span>
               </button>
@@ -292,11 +296,12 @@ function DesktopDiagram({
         source: e.from,
         target: e.to,
         type: "flow",
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#9183a9", width: 12, height: 12 },
         focusable: false,
         selectable: false,
         deletable: false,
       })),
-    [archEdges]
+    [archEdges, MarkerType]
   );
 
   const edgeTypes = useMemo(
@@ -318,7 +323,7 @@ function DesktopDiagram({
       zoomOnDoubleClick={false}
       proOptions={{ hideAttribution: true }}
       fitView
-      fitViewOptions={{ padding: 0.3 }}
+      fitViewOptions={{ padding: 0.14, maxZoom: 1.1 }}
       minZoom={0.35}
       maxZoom={1.5}
       onPaneClick={() => onSelectNode(null)}
@@ -327,7 +332,7 @@ function DesktopDiagram({
       <Controls
         showInteractive={false}
         fitViewOptions={{ duration: prefersReduced ? 0 : 200 }}
-        className="!bg-[#17291f] !border !border-white/10 !shadow-none !fill-white/60 [&_button]:!bg-transparent [&_button]:!border-white/10 [&_button]:!text-white/85 [&_button:hover]:!bg-white/5"
+        className="!bg-[#1d1b25] !border !border-white/10 !shadow-none !fill-[#e4dbf8] [&_button]:!bg-transparent [&_button]:!border-white/10 [&_button]:!text-white/85 [&_button:hover]:!bg-white/5"
       />
     </ReactFlow>
   );
@@ -358,14 +363,14 @@ function makeFlowEdge(getBezierPath: typeof GetBezierPathFn, animate: boolean) {
         <path
           d={path}
           fill="none"
-          stroke="rgba(255,255,255,0.45)"
+          stroke="#9183a9"
           strokeWidth={1.4}
           style={style}
           markerEnd={markerEnd}
         />
         {animate && (
-          <circle r={2.6} fill="#bdd6b6" opacity={0.9}>
-            <animateMotion dur="3.4s" repeatCount="indefinite" path={path} />
+          <circle r={2.6} fill={ACCENT} opacity={0.9}>
+            <animateMotion dur="3.4s" fill="freeze" path={path} />
           </circle>
         )}
       </>
@@ -381,10 +386,9 @@ function MobileStepList({ nodes }: { nodes: ArchNode[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div className="h-full overflow-y-auto px-5 py-6">
+    <div className="px-5 py-4">
       {nodes.map((n, i) => {
         const Icon = KIND_ICON[n.kind];
-        const color = KIND_COLOR[n.kind];
         const isOpen = openId === n.id;
         const isLast = i === nodes.length - 1;
         return (
@@ -393,13 +397,13 @@ function MobileStepList({ nodes }: { nodes: ArchNode[] }) {
               type="button"
               onClick={() => setOpenId(isOpen ? null : n.id)}
               aria-expanded={isOpen}
-              className="w-full flex items-center gap-3 text-left py-2.5"
+              className="flex min-h-11 w-full cursor-pointer items-center gap-3 py-2.5 text-left"
             >
               <span
                 className="flex items-center justify-center w-9 h-9 rounded-full border shrink-0"
-                style={{ borderColor: `${color}55`, background: "rgba(255,255,255,0.03)" }}
+                style={{ borderColor: "#655676", background: "#1c1825" }}
               >
-                <Icon size={15} color={color} />
+                <Icon size={15} color={ACCENT} />
               </span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[10px] text-white/70 font-mono">
@@ -413,7 +417,7 @@ function MobileStepList({ nodes }: { nodes: ArchNode[] }) {
             )}
             {!isLast && (
               <div className="flex items-center pl-[7px]">
-                <ChevronDown size={14} className="text-white/20" />
+                <ChevronDown size={14} className="text-[#a798b9]" />
               </div>
             )}
           </div>

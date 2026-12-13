@@ -4,14 +4,16 @@
   width: min(40rem, calc(100% - 2rem));
   margin: auto;
   padding: 0;
-  border: 1px solid #69776c;
-  background: #f5f1e8;
-  color: #182722;
+  border: 1px solid #504d60;
+  background: #17171e;
+  color: #f6f5fb;
   max-height: 84dvh;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 100px rgb(0 0 0 / 40%);
 }
 
 .dialog::backdrop {
-  background: rgb(16 31 24 / 78%);
+  background: rgb(6 6 12 / 82%);
 }
 
 :global(html):has(.dialog[open]) {
@@ -33,7 +35,7 @@
 }
 
 .header h2 {
-  font: 400 clamp(1.9rem, 5vw, 2.75rem)/1.15 Georgia, serif;
+  font: 700 clamp(1.65rem, 5vw, 2.5rem)/1.1 var(--font-sans), system-ui, sans-serif;
   letter-spacing: -.045em;
 }
 
@@ -44,6 +46,8 @@
   height: 2.75rem;
   place-items: center;
   cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid #504d60;
 }
 
 .field {
@@ -53,13 +57,14 @@
   gap: .75rem;
   margin: .5rem clamp(1.25rem, 4vw, 2rem) 1.25rem;
   padding: .85rem;
-  border: 1px solid #768174;
-  background: #fffbf2;
-  color: #83432a;
+  border: 1px solid #696279;
+  border-radius: .65rem;
+  background: #0c0c11;
+  color: #c4adff;
 }
 
 .field:focus-within {
-  outline: 2px solid #934222;
+  outline: 2px solid #c4adff;
   outline-offset: 2px;
 }
 
@@ -69,20 +74,20 @@
   padding: 0;
   border: 0;
   outline: 0;
-  color: #182722;
+  color: #f6f5fb;
   background: transparent;
   font: inherit;
   font-size: 1rem;
 }
 
 .field input:focus-visible { outline: 0; }
-.field input::placeholder { color: #60685e; opacity: 1; }
+.field input::placeholder { color: #b4b2c4; opacity: 1; }
 
 .body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-top: 1px solid #b1baaa;
+  border-top: 1px solid #393744;
   padding: 1.25rem clamp(1.25rem, 4vw, 2rem) 1.5rem;
 }
 
@@ -91,7 +96,7 @@
   font: 500 .72rem/1.5 ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: .07em;
-  color: #645343;
+  color: #b4b2c4;
 }
 
 .suggestions,
@@ -105,9 +110,9 @@
 .suggestions button,
 .results a {
   width: 100%;
-  border-bottom: 1px solid #c4c5b8;
+  border-bottom: 1px solid #393744;
   text-align: left;
-  color: #182722;
+  color: #f6f5fb;
 }
 
 .suggestions button {
@@ -126,9 +131,11 @@
   padding-block: 1.05rem;
 }
 
-.results a:hover strong,
-.suggestions button:hover {
-  color: #934222;
+.header button:is(:hover, :focus-visible) { background: #2c2939; color: #c4adff; }
+
+.results a:is(:hover, :focus-visible) strong,
+.suggestions button:is(:hover, :focus-visible) {
+  color: #c4adff;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .18em;
@@ -143,17 +150,17 @@
 }
 
 .resultTop strong {
-  font: 400 1.28rem/1.25 Georgia, serif;
+  font: 650 1.2rem/1.25 var(--font-sans), system-ui, sans-serif;
   letter-spacing: -.018em;
 }
 
-.resultTop > span { color: #83432a; }
+.resultTop > span { color: #c4adff; }
 .resultTop svg { display: inline; vertical-align: -.2em; }
 
 .excerpt,
 .empty,
 .trace li p {
-  color: #485449;
+  color: #b4b2c4;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -168,7 +175,7 @@
 
 .trace {
   margin-top: .85rem;
-  color: #425246;
+  color: #b4b2c4;
   font-size: .84rem;
 }
 
@@ -182,7 +189,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .25rem .8rem;
-  border-top: 1px solid #c4c5b8;
+  border-top: 1px solid #393744;
   padding-block: .6rem;
   font-size: .78rem;
 }
@@ -191,7 +198,7 @@
 .trace li p { width: 100%; }
 
 .dialog :is(button, a, summary):focus-visible {
-  outline: 2px solid #934222;
+  outline: 2px solid #c4adff;
   outline-offset: 2px;
 }
 
@@ -204,6 +211,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .header button, .results a strong, .suggestions button { transition: color 160ms ease-out, background-color 160ms ease-out; }
+  .suggestions svg { transition: transform 160ms ease-out; }
+  .suggestions button:is(:hover, :focus-visible) svg { transform: translate(2px, 2px); }
   .dialog[open] { animation: enter .18s ease-out both; }
   @keyframes enter {
     from { transform: translateY(.375rem); }

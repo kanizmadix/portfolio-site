@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/geist";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import { ThemeModeProvider } from "@/lib/theme-context";
 
