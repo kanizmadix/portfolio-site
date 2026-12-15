@@ -191,76 +191,16 @@
   ],
   "projects": [
     {
-      "name": "Multi-Agent AI Planner",
-      "description": "3-agent orchestration (Planner → Executor → Validator) with live SSE streaming. Agents communicate via structured JSON; the frontend shows real-time progress.",
+      "name": "Race Lab",
+      "description": "Compare Formula 1 driver pace, pit stops, and telemetry in an interactive dashboard. Explore lap replays, historical records, and backtested standings forecasts.",
       "keywords": [
-        "Python",
-        "FastAPI",
-        "Anthropic Claude",
-        "SSE",
-        "Pydantic"
+        "JavaScript",
+        "OpenF1",
+        "Jolpica F1",
+        "Playwright",
+        "GitHub Pages"
       ],
-      "url": "https://kanizmadix.github.io/ai-multi-agent-planner/"
-    },
-    {
-      "name": "RAG Document Q&A",
-      "description": "Enterprise-grade RAG pipeline — PDF extraction, FAISS vector indexing with sentence-transformers, and Claude-powered Q&A with inline source citations.",
-      "keywords": [
-        "Python",
-        "FAISS",
-        "sentence-transformers",
-        "Anthropic Claude",
-        "FastAPI"
-      ],
-      "url": "https://kanizmadix.github.io/ai-document-qa/"
-    },
-    {
-      "name": "AI Résumé Generator",
-      "description": "Generates ATS-optimised résumés and cover letters with skill matching, ATS scoring, interview prep, and PDF export. Prompt caching cuts cost by ~90%.",
-      "keywords": [
-        "Python",
-        "FastAPI",
-        "Anthropic Claude",
-        "ReportLab",
-        "SQLite"
-      ],
-      "url": "https://kanizmadix.github.io/ai-resume-generator/"
-    },
-    {
-      "name": "Natural Language → SQL",
-      "description": "Schema-aware NL-to-SQL engine with query explanation, optimisation hints, Mermaid ERD visualisation, and Excel/CSV export.",
-      "keywords": [
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "Anthropic Claude",
-        "OpenPyXL"
-      ],
-      "url": "https://kanizmadix.github.io/ai-sql-assistant/"
-    },
-    {
-      "name": "Movie Recommendation System",
-      "description": "Hybrid content-based and collaborative filtering engine using IMDbPy. ML algorithms analyse user preferences to deliver personalised movie suggestions.",
-      "keywords": [
-        "Python",
-        "IMDbPy",
-        "Scikit-Learn",
-        "Pandas",
-        "Collaborative Filtering"
-      ],
-      "url": "https://github.com/kanizmadix/Movie-Recommender-System-master"
-    },
-    {
-      "name": "Formula One: Speed Meets Data",
-      "description": "F1 pitstop and lap-time analysis with 2025 standings prediction via linear regression. Includes Tableau dashboards and a Streamlit sponsor platform.",
-      "keywords": [
-        "Python",
-        "Tableau",
-        "Streamlit",
-        "Linear Regression",
-        "Pandas"
-      ],
-      "url": "https://github.com/kanizmadix/Formula1"
+      "url": "https://kanizmadix.github.io/Formula1/"
     },
     {
       "name": "OpenTrails",
@@ -274,6 +214,66 @@
         "SQLite"
       ],
       "url": "https://kanizmadix.github.io/opentrails/"
+    },
+    {
+      "name": "SQL Assistant",
+      "description": "Schema-aware NL-to-SQL engine with query explanation, optimisation hints, Mermaid ERD visualisation, and Excel/CSV export.",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Anthropic Claude",
+        "OpenPyXL"
+      ],
+      "url": "https://kanizmadix.github.io/ai-sql-assistant/"
+    },
+    {
+      "name": "Multi-Agent AI Planner",
+      "description": "3-agent orchestration (Planner → Executor → Validator) with live SSE streaming. Agents communicate via structured JSON; the frontend shows real-time progress.",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "Anthropic Claude",
+        "SSE",
+        "Pydantic"
+      ],
+      "url": "https://kanizmadix.github.io/ai-multi-agent-planner/"
+    },
+    {
+      "name": "RAG Document Q&A",
+      "description": "Retrieval-augmented Q&A with PDF extraction, FAISS vector indexing with sentence-transformers, and Claude-powered Q&A with inline source citations.",
+      "keywords": [
+        "Python",
+        "FAISS",
+        "sentence-transformers",
+        "Anthropic Claude",
+        "FastAPI"
+      ],
+      "url": "https://kanizmadix.github.io/ai-document-qa/"
+    },
+    {
+      "name": "AI Résumé Generator",
+      "description": "Generates ATS-optimised résumés and cover letters with skill matching, ATS scoring, interview prep, and PDF export. Uses prompt caching.",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "Anthropic Claude",
+        "ReportLab",
+        "SQLite"
+      ],
+      "url": "https://kanizmadix.github.io/ai-resume-generator/"
+    },
+    {
+      "name": "Movie Recommendation System",
+      "description": "A Streamlit app that finds similar films by plot, genre, keywords, cast, and production companies using the TMDB 5000 dataset.",
+      "keywords": [
+        "Python",
+        "Streamlit",
+        "Scikit-Learn",
+        "Pandas",
+        "TMDB"
+      ],
+      "url": "https://github.com/kanizmadix/Movie-Recommender-System-master"
     },
     {
       "name": "Nova — Multilingual Voice Assistant",

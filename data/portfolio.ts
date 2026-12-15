@@ -80,6 +80,27 @@ const portfolio = {
 
   projects: [
     {
+      name: "Race Lab",
+      description:
+        "Compare Formula 1 driver pace, pit stops, and telemetry in an interactive dashboard. Explore lap replays, historical records, and backtested standings forecasts.",
+      tech: ["JavaScript", "OpenF1", "Jolpica F1", "Playwright", "GitHub Pages"],
+      link: "https://kanizmadix.github.io/Formula1/",
+    },
+    {
+      name: "OpenTrails",
+      description:
+        "Open-data travel platform aggregating OpenStreetMap, Open-Meteo, Wikivoyage and Amadeus, with Claude generating day-by-day itineraries, packing lists and destination intel.",
+      tech: ["Python", "FastAPI", "Anthropic Claude", "httpx", "Leaflet", "SQLite"],
+      link: "https://kanizmadix.github.io/opentrails/",
+    },
+    {
+      name: "SQL Assistant",
+      description:
+        "Schema-aware NL-to-SQL engine with query explanation, optimisation hints, Mermaid ERD visualisation, and Excel/CSV export.",
+      tech: ["Python", "FastAPI", "SQLite", "Anthropic Claude", "OpenPyXL"],
+      link: "https://kanizmadix.github.io/ai-sql-assistant/",
+    },
+    {
       name: "Multi-Agent AI Planner",
       description:
         "3-agent orchestration (Planner → Executor → Validator) with live SSE streaming. Agents communicate via structured JSON; the frontend shows real-time progress.",
@@ -89,44 +110,23 @@ const portfolio = {
     {
       name: "RAG Document Q&A",
       description:
-        "Enterprise-grade RAG pipeline — PDF extraction, FAISS vector indexing with sentence-transformers, and Claude-powered Q&A with inline source citations.",
+        "Retrieval-augmented Q&A with PDF extraction, FAISS vector indexing with sentence-transformers, and Claude-powered Q&A with inline source citations.",
       tech: ["Python", "FAISS", "sentence-transformers", "Anthropic Claude", "FastAPI"],
       link: "https://kanizmadix.github.io/ai-document-qa/",
     },
     {
       name: "AI Résumé Generator",
       description:
-        "Generates ATS-optimised résumés and cover letters with skill matching, ATS scoring, interview prep, and PDF export. Prompt caching cuts cost by ~90%.",
+        "Generates ATS-optimised résumés and cover letters with skill matching, ATS scoring, interview prep, and PDF export. Uses prompt caching.",
       tech: ["Python", "FastAPI", "Anthropic Claude", "ReportLab", "SQLite"],
       link: "https://kanizmadix.github.io/ai-resume-generator/",
     },
     {
-      name: "Natural Language → SQL",
-      description:
-        "Schema-aware NL-to-SQL engine with query explanation, optimisation hints, Mermaid ERD visualisation, and Excel/CSV export.",
-      tech: ["Python", "FastAPI", "SQLite", "Anthropic Claude", "OpenPyXL"],
-      link: "https://kanizmadix.github.io/ai-sql-assistant/",
-    },
-    {
       name: "Movie Recommendation System",
       description:
-        "Hybrid content-based and collaborative filtering engine using IMDbPy. ML algorithms analyse user preferences to deliver personalised movie suggestions.",
-      tech: ["Python", "IMDbPy", "Scikit-Learn", "Pandas", "Collaborative Filtering"],
+        "A Streamlit app that finds similar films by plot, genre, keywords, cast, and production companies using the TMDB 5000 dataset.",
+      tech: ["Python", "Streamlit", "Scikit-Learn", "Pandas", "TMDB"],
       link: "https://github.com/kanizmadix/Movie-Recommender-System-master",
-    },
-    {
-      name: "Formula One: Speed Meets Data",
-      description:
-        "F1 pitstop and lap-time analysis with 2025 standings prediction via linear regression. Includes Tableau dashboards and a Streamlit sponsor platform.",
-      tech: ["Python", "Tableau", "Streamlit", "Linear Regression", "Pandas"],
-      link: "https://github.com/kanizmadix/Formula1",
-    },
-    {
-      name: "OpenTrails",
-      description:
-        "Open-data travel platform aggregating OpenStreetMap, Open-Meteo, Wikivoyage and Amadeus, with Claude generating day-by-day itineraries, packing lists and destination intel.",
-      tech: ["Python", "FastAPI", "Anthropic Claude", "httpx", "Leaflet", "SQLite"],
-      link: "https://kanizmadix.github.io/opentrails/",
     },
     {
       name: "Nova — Multilingual Voice Assistant",
@@ -238,11 +238,11 @@ const portfolio = {
   publications: [
     {
       title: "Formula One: Racing Intelligence in the Age of AI",
-      relatedProject: "Formula One: Speed Meets Data",
+      relatedProject: "Race Lab",
     },
     {
       title: "Formula One: Telemetry-Driven Brilliance on the Track",
-      relatedProject: "Formula One: Speed Meets Data",
+      relatedProject: "Race Lab",
     },
     {
       title: "Data-Driven Player Substitution Management System in Football",
