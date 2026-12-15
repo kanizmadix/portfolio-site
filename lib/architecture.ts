@@ -41,7 +41,7 @@ const PROJECT_FLOWS: Record<string, Stage[]> = {
     { label: "Draft résumé", kind: "model", note: "Claude drafts a tailored résumé and cover letter. The application also provides ATS scoring and interview preparation." },
     { label: "Export PDF", kind: "response", note: "ReportLab creates a downloadable PDF of the generated résumé." },
   ],
-  "Natural Language → SQL": [
+  "SQL Assistant": [
     { label: "Ask a question", kind: "client", note: "The input combines a natural-language question with the database schema." },
     { label: "Generate SQL", kind: "model", note: "The engine generates schema-aware SQL with a query explanation and optimisation hints." },
     { label: "Query results", kind: "storage", note: "SQLite supplies the query results. A Mermaid entity-relationship diagram helps the reader inspect the schema." },
@@ -52,7 +52,7 @@ const PROJECT_FLOWS: Record<string, Stage[]> = {
     { label: "Compare features", kind: "model", note: "The app uses cosine similarity to compare the selected film with others across different metadata features." },
     { label: "Film picks", kind: "response", note: "The Streamlit app groups similar films by the features they share." },
   ],
-  "Formula One: Speed Meets Data": [
+  "Race Lab": [
     { label: "Race timing", kind: "storage", note: "OpenF1 and Jolpica provide lap times, pit data, and historical race results." },
     { label: "Race analysis", kind: "compute", note: "Race Lab compares two drivers, aligns their laps, and displays pace, tyre stints, and telemetry." },
     { label: "Standings forecast", kind: "model", note: "The Forecast Lab compares three points projection methods using rolling validation on the 2021–2025 seasons." },
