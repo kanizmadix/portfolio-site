@@ -204,7 +204,7 @@
     },
     {
       "name": "RAG Document Q&A",
-      "description": "Enterprise-grade RAG pipeline — PDF extraction, FAISS vector indexing with sentence-transformers, and Claude-powered Q&A with inline source citations.",
+      "description": "Retrieval-augmented Q&A with PDF extraction, FAISS vector indexing with sentence-transformers, and Claude-powered Q&A with inline source citations.",
       "keywords": [
         "Python",
         "FAISS",
@@ -216,7 +216,7 @@
     },
     {
       "name": "AI Résumé Generator",
-      "description": "Generates ATS-optimised résumés and cover letters with skill matching, ATS scoring, interview prep, and PDF export. Prompt caching cuts cost by ~90%.",
+      "description": "Generates ATS-optimised résumés and cover letters with skill matching, ATS scoring, interview prep, and PDF export. Uses prompt caching.",
       "keywords": [
         "Python",
         "FastAPI",
@@ -240,27 +240,27 @@
     },
     {
       "name": "Movie Recommendation System",
-      "description": "Hybrid content-based and collaborative filtering engine using IMDbPy. ML algorithms analyse user preferences to deliver personalised movie suggestions.",
+      "description": "A Streamlit app that finds similar films by plot, genre, keywords, cast, and production companies using the TMDB 5000 dataset.",
       "keywords": [
         "Python",
-        "IMDbPy",
+        "Streamlit",
         "Scikit-Learn",
         "Pandas",
-        "Collaborative Filtering"
+        "TMDB"
       ],
       "url": "https://github.com/kanizmadix/Movie-Recommender-System-master"
     },
     {
       "name": "Formula One: Speed Meets Data",
-      "description": "F1 pitstop and lap-time analysis with 2025 standings prediction via linear regression. Includes Tableau dashboards and a Streamlit sponsor platform.",
+      "description": "Race Lab compares driver pace, pit stops, and telemetry in an interactive dashboard. Explore lap replays, historical records, and backtested standings forecasts.",
       "keywords": [
-        "Python",
-        "Tableau",
-        "Streamlit",
-        "Linear Regression",
-        "Pandas"
+        "JavaScript",
+        "OpenF1",
+        "Jolpica F1",
+        "Playwright",
+        "GitHub Pages"
       ],
-      "url": "https://github.com/kanizmadix/Formula1"
+      "url": "https://kanizmadix.github.io/Formula1/"
     },
     {
       "name": "OpenTrails",

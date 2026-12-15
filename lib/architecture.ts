@@ -48,14 +48,14 @@ const PROJECT_FLOWS: Record<string, Stage[]> = {
     { label: "Export data", kind: "response", note: "Results can be exported to Excel or CSV for further analysis." },
   ],
   "Movie Recommendation System": [
-    { label: "Film data", kind: "storage", note: "IMDbPy supplies film information for the recommendation engine." },
-    { label: "Hybrid filtering", kind: "model", note: "The engine combines content-based matching and collaborative filtering to account for viewing preferences." },
-    { label: "Film picks", kind: "response", note: "The output is a set of personalised movie suggestions." },
+    { label: "Film data", kind: "storage", note: "The TMDB 5000 dataset supplies plot summaries, genres, keywords, cast, and production credits." },
+    { label: "Compare features", kind: "model", note: "The app uses cosine similarity to compare the selected film with others across different metadata features." },
+    { label: "Film picks", kind: "response", note: "The Streamlit app groups similar films by the features they share." },
   ],
   "Formula One: Speed Meets Data": [
-    { label: "Race timing", kind: "storage", note: "Pit-stop and lap-time data provide the basis for the race analysis." },
-    { label: "Race analysis", kind: "compute", note: "The project analyses timing data and presents race information in Tableau dashboards." },
-    { label: "Standings forecast", kind: "model", note: "A linear regression model predicts the 2025 standings. The project also includes a Streamlit sponsor platform." },
+    { label: "Race timing", kind: "storage", note: "OpenF1 and Jolpica provide lap times, pit data, and historical race results." },
+    { label: "Race analysis", kind: "compute", note: "Race Lab compares two drivers, aligns their laps, and displays pace, tyre stints, and telemetry." },
+    { label: "Standings forecast", kind: "model", note: "The Forecast Lab compares three points projection methods using rolling validation on the 2021–2025 seasons." },
   ],
   "OpenTrails": [
     { label: "Travel data", kind: "api", note: "OpenTrails brings together OpenStreetMap, Open-Meteo, Wikivoyage and Amadeus data." },
