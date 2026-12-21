@@ -1,10 +1,10 @@
 .section, .contact {
   --surface: #0c0c11;
   --card: #17171e;
-  --coral: #ff957c;
-  --text: #f6f5fb;
+  --coral: #dda879;
+  --text: #f8f4ed;
   --muted: #b4b2c4;
-  --accent: #c4adff;
+  --accent: #edc994;
   --line: #3b3946;
   padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
@@ -71,20 +71,13 @@
   color: var(--accent);
   letter-spacing: -.06em;
 }
-.credentials {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(2rem, 8vw, 8rem);
-}
 .subheading, .skillRow h3 {
   font-size: clamp(1.5rem, 2.4vw, 2.25rem);
   line-height: 1.15;
   letter-spacing: -.04em;
 }
 .subheading { margin-bottom: 1rem; }
-.certList li, .education li { padding-block: .9rem; border-top: 1px solid var(--line); }
-.certList li { display: flex; gap: .85rem; align-items: baseline; line-height: 1.55; }
-.certList li::before { content: ""; flex: 0 0 .32rem; height: .32rem; border-radius: 50%; transform: translateY(-.15em); background: var(--accent); }
+.education li { padding-block: .9rem; border-top: 1px solid var(--line); }
 .education h4 { font-size: 1.4rem; line-height: 1.25; margin-bottom: .25rem; }
 .education p { line-height: 1.55; }
 .meta { color: var(--muted); font-size: .875rem; }
@@ -186,12 +179,12 @@
 }
 .role summary:focus-visible .roleTitle { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .roleTitle, .switcher button, .contact a { transition: color 160ms ease-out, background-color 160ms ease-out; }
+  .roleTitle, .contact a { transition: color 160ms ease-out, background-color 160ms ease-out; }
   .expand, .email svg, .contactFoot svg { transition: transform 180ms ease-out; }
   .contact a:hover svg { transform: translate(2px, -2px); }
 }
 @media (max-width: 43rem) {
-  .intro, .credentials, .skillRow { grid-template-columns: 1fr; }
+  .intro, .skillRow { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
   .facts > div:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
   .sectionHead { align-items: center; }

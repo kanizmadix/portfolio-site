@@ -7,6 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { IconType } from "react-icons";
+import { SiClaude, SiJavascript, SiOpenstreetmap, SiScikitlearn, SiSqlite, SiStreamlit } from "react-icons/si";
 import { useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -63,7 +65,19 @@ const KIND_ICON: Record<ArchNodeKind, LucideIcon> = {
   response: CheckCircle2,
 };
 
-const ACCENT = "#c4adff";
+const stageMarks: Partial<Record<string, IconType>> = {
+  "Generate SQL": SiClaude,
+  "Query results": SiSqlite,
+  "Cited answer": SiClaude,
+  "Draft résumé": SiClaude,
+  "Compare features": SiScikitlearn,
+  "Film picks": SiStreamlit,
+  "Race analysis": SiJavascript,
+  "Travel data": SiOpenstreetmap,
+  "Trip planning": SiClaude,
+};
+
+const ACCENT = "#edc994";
 
 interface ArchitectureDiagramProps {
   project: Project;
@@ -139,14 +153,14 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
       <div>
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/15 bg-[#0c0c11] px-5 py-4 md:px-7">
           <div className="min-w-0">
-            <p className="mb-1 font-mono text-[11px] tracking-[.14em] text-[#c4adff] uppercase">Project architecture</p>
+            <p className="mb-1 font-mono text-[11px] tracking-[.14em] text-[#edc994] uppercase">Project architecture</p>
             <h2 className="text-xl leading-tight font-medium tracking-tight sm:text-2xl">{project.name}</h2>
           </div>
           <button
             type="button"
             onClick={dismiss}
             aria-label="Close architecture diagram"
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/90 hover:border-[#c4adff] hover:text-[#c4adff]"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/90 hover:border-[#edc994] hover:text-[#edc994]"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -161,7 +175,7 @@ export default function ArchitectureDiagram({ project, onClose }: ArchitectureDi
               </li>
             ))}
           </ul>
-          <a href={project.link} className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-[#c4adff] underline decoration-[#81759d] underline-offset-4 hover:text-white">
+          <a href={project.link} className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-[#edc994] underline decoration-[#a88c64] underline-offset-4 hover:text-white">
             {project.link.startsWith("https://github.com/") ? "View repository" : "View project"}
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
@@ -245,7 +259,7 @@ function DesktopDiagram({
   const nodes: FlowNode[] = useMemo(
     () =>
       archNodes.map((n, i) => {
-        const Icon = KIND_ICON[n.kind];
+        const Icon = stageMarks[n.label] ?? KIND_ICON[n.kind];
         const isSelected = n.id === selectedNodeId;
         return {
           id: n.id,
@@ -256,7 +270,7 @@ function DesktopDiagram({
           draggable: false,
           connectable: false,
           style: {
-            background: isSelected ? "#30263f" : "#1a1921",
+            background: isSelected ? "#37291f" : "#1a1921",
             border: `1px solid ${isSelected ? ACCENT : "#6c647d"}`,
             borderRadius: 8,
             padding: 0,
@@ -277,7 +291,7 @@ function DesktopDiagram({
                 }}
                 aria-expanded={isSelected}
               >
-                <Icon size={14} color={ACCENT} strokeWidth={2} className="shrink-0" />
+                <Icon size={17} color={ACCENT} aria-hidden="true" className="shrink-0" />
                 <span className="text-left font-mono text-[13px] leading-tight text-[#f7f6fb]">
                   {n.label}
                 </span>
@@ -388,7 +402,7 @@ function MobileStepList({ nodes }: { nodes: ArchNode[] }) {
   return (
     <div className="px-5 py-4">
       {nodes.map((n, i) => {
-        const Icon = KIND_ICON[n.kind];
+        const Icon = stageMarks[n.label] ?? KIND_ICON[n.kind];
         const isOpen = openId === n.id;
         const isLast = i === nodes.length - 1;
         return (
@@ -401,9 +415,9 @@ function MobileStepList({ nodes }: { nodes: ArchNode[] }) {
             >
               <span
                 className="flex items-center justify-center w-9 h-9 rounded-full border shrink-0"
-                style={{ borderColor: "#655676", background: "#1c1825" }}
+                style={{ borderColor: "#806c54", background: "#1c1825" }}
               >
-                <Icon size={15} color={ACCENT} />
+                <Icon size={17} color={ACCENT} aria-hidden="true" />
               </span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[10px] text-white/70 font-mono">

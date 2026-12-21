@@ -1,0 +1,23 @@
+.detail {
+  font-size: .96rem;
+  max-width: 38ch;
+  margin-top: .6rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+li.skill {
+  display: flex;
+  gap: .58rem;
+  align-items: center;
+  padding: .6rem .76rem;
+  min-height: 2.75rem;
+}
+
+.skill small {
+  display: block;
+  color: var(--muted);
+  margin-top: .2rem;
+  line-height: 1.55;
+  font-size: .8rem;
+}

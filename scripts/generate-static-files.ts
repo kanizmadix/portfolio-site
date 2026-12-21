@@ -5,6 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import portfolio, { portfolioUrl as SITE_URL } from "../data/portfolio";
+import { credentials } from "../data/credentials";
 import { caseStudies, caseStudyPath } from "../data/case-studies";
 
 const PUBLIC_DIR = resolve(__dirname, "../public");
@@ -33,14 +34,6 @@ function parsePeriod(period: string): { startDate?: string; endDate?: string } {
 function parseYearRange(period: string): { startDate?: string; endDate?: string } {
   const years = period.match(/\d{4}/g) ?? [];
   return { startDate: years[0], endDate: years[1] };
-}
-
-function guessIssuer(cert: string): string | undefined {
-  if (/aws/i.test(cert)) return "Amazon Web Services";
-  if (/claude|anthropic/i.test(cert)) return "Anthropic";
-  if (/nus/i.test(cert)) return "National University of Singapore";
-  if (/ibm/i.test(cert)) return "IBM";
-  return undefined;
 }
 
 function buildResumeJson() {
@@ -84,7 +77,7 @@ function buildResumeJson() {
       name: category,
       keywords: portfolio.skills.filter((s) => s.category === category).map((s) => s.name),
     })),
-    certificates: portfolio.certifications.map((name) => ({ name, issuer: guessIssuer(name) })),
+    certificates: credentials.map(({ title, issuer }) => ({ name: title, issuer })),
     publications: portfolio.publications.map((p) => ({ name: p.title })),
     projects: portfolio.projects.map((p) => ({
       name: p.name,

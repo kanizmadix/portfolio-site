@@ -103,7 +103,8 @@
       "name": "Programming",
       "keywords": [
         "Python",
-        "JavaScript / MERN",
+        "JavaScript",
+        "MERN stack",
         "R"
       ]
     },
@@ -112,22 +113,21 @@
       "keywords": [
         "SQL",
         "Power BI",
+        "SQLite",
         "Data Engineering"
       ]
     },
     {
       "name": "Cloud",
       "keywords": [
-        "AWS Bedrock",
-        "AWS Lambda",
-        "AWS Step Functions",
-        "DynamoDB",
-        "AWS S3"
+        "Amazon Web Services (AWS)",
+        "Docker"
       ]
     },
     {
       "name": "AI/ML",
       "keywords": [
+        "Anthropic Claude",
         "Generative AI",
         "Prompt Engineering",
         "RAG",
@@ -148,17 +148,18 @@
         "PyTorch",
         "Scikit-Learn",
         "FastAPI",
-        "Pandas / NumPy"
+        "Pandas",
+        "NumPy"
       ]
     }
   ],
   "certificates": [
     {
-      "name": "AWS Solutions Architect Associate (2025–2028)",
+      "name": "AWS Certified Solutions Architect – Associate (2025–2028)",
       "issuer": "Amazon Web Services"
     },
     {
-      "name": "AWS Certified GenAI Developer – Professional",
+      "name": "AWS Certified Generative AI Developer – Professional",
       "issuer": "Amazon Web Services"
     },
     {

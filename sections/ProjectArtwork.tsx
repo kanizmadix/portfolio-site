@@ -178,13 +178,13 @@ function Desktop() {
 }
 
 export const artwork: Record<string, { scene: React.ComponentType; color: string }> = {
-  "Multi-Agent AI Planner": { scene: Planner, color: "#c6afff" },
-  "RAG Document Q&A": { scene: DocumentQA, color: "#91dce9" },
-  "AI Résumé Generator": { scene: Resume, color: "#ffc09d" },
+  "Multi-Agent AI Planner": { scene: Planner, color: "#c9bccf" },
+  "RAG Document Q&A": { scene: DocumentQA, color: "#a4c7c3" },
+  "AI Résumé Generator": { scene: Resume, color: "#eac2a2" },
   "SQL Assistant": { scene: Query, color: "#b7dbf9" },
-  "Movie Recommendation System": { scene: Cinema, color: "#f6add0" },
+  "Movie Recommendation System": { scene: Cinema, color: "#d5a9a4" },
   "Race Lab": { scene: Racing, color: "#ff937e" },
   "OpenTrails": { scene: Trails, color: "#ade1b4" },
-  "Nova — Multilingual Voice Assistant": { scene: Voice, color: "#b2b7ff" },
-  "Nova — Desktop Voice Control": { scene: Desktop, color: "#f9d982" },
+  "Nova — Multilingual Voice Assistant": { scene: Voice, color: "#a9baca" },
+  "Nova — Desktop Voice Control": { scene: Desktop, color: "#dec393" },
 };

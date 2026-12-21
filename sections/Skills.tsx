@@ -3,16 +3,11 @@
 import { useState } from "react";
 import { LayoutGrid, Share2 } from "lucide-react";
 import KnowledgeGraph from "@/components/ui/KnowledgeGraph";
-import portfolio, { type SkillItem } from "@/data/portfolio";
+import portfolio from "@/data/portfolio";
 import styles from "./profile.module.css";
 
-const groups: { category: SkillItem["category"]; label: string; additional?: string[] }[] = [
-  { category: "AI/ML", label: "AI & agent engineering", additional: ["Anthropic"] },
-  { category: "Cloud", label: "Cloud infrastructure", additional: ["Docker"] },
-  { category: "Data", label: "Data & analytics" },
-  { category: "Frameworks", label: "Frameworks & libraries" },
-  { category: "Programming", label: "Programming" },
-];
+import { aws, groups, serviceList, SkillMark } from "@/components/ui/skillCatalog";
+import skillStyles from "./skills.module.css";
 
 export default function Skills() {
   const [view, setView] = useState<"grid" | "graph">("grid");
@@ -35,13 +30,19 @@ export default function Skills() {
           <div className={styles.graph}><KnowledgeGraph /></div>
         ) : (
           <div className={styles.skills}>
-            {groups.map(({ category, label, additional = [] }) => (
+            {groups.map(({ category, title, detail }) => (
               <div key={category} className={styles.skillRow}>
-                <h3>{label}</h3>
+                <div>
+                  <h3>{title}</h3>
+                  <p className={skillStyles.detail}>{detail}</p>
+                </div>
                 <ul className={styles.skillList}>
-                  {portfolio.skills.filter((skill) => skill.category === category)
-                    .map((skill) => skill.name).concat(additional)
-                    .map((name) => <li key={name}>{name}</li>)}
+                  {portfolio.skills.filter(skill => skill.category === category).map(({ name }) => (
+                    <li key={name} className={skillStyles.skill}>
+                      <SkillMark name={name} />
+                      <span>{name}{name === aws && <small>{serviceList}</small>}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             ))}

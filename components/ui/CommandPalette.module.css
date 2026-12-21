@@ -6,7 +6,7 @@
   padding: 0;
   border: 1px solid #504d60;
   background: #17171e;
-  color: #f6f5fb;
+  color: #f8f4ed;
   max-height: 84dvh;
   border-radius: 1.25rem;
   box-shadow: 0 24px 100px rgb(0 0 0 / 40%);
@@ -60,11 +60,11 @@
   border: 1px solid #696279;
   border-radius: .65rem;
   background: #0c0c11;
-  color: #c4adff;
+  color: #edc994;
 }
 
 .field:focus-within {
-  outline: 2px solid #c4adff;
+  outline: 2px solid #edc994;
   outline-offset: 2px;
 }
 
@@ -74,7 +74,7 @@
   padding: 0;
   border: 0;
   outline: 0;
-  color: #f6f5fb;
+  color: #f8f4ed;
   background: transparent;
   font: inherit;
   font-size: 1rem;
@@ -112,7 +112,7 @@
   width: 100%;
   border-bottom: 1px solid #393744;
   text-align: left;
-  color: #f6f5fb;
+  color: #f8f4ed;
 }
 
 .suggestions button {
@@ -131,11 +131,11 @@
   padding-block: 1.05rem;
 }
 
-.header button:is(:hover, :focus-visible) { background: #2c2939; color: #c4adff; }
+.header button:is(:hover, :focus-visible) { background: #2c2939; color: #edc994; }
 
 .results a:is(:hover, :focus-visible) strong,
 .suggestions button:is(:hover, :focus-visible) {
-  color: #c4adff;
+  color: #edc994;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .18em;
@@ -154,7 +154,7 @@
   letter-spacing: -.018em;
 }
 
-.resultTop > span { color: #c4adff; }
+.resultTop > span { color: #edc994; }
 .resultTop svg { display: inline; vertical-align: -.2em; }
 
 .excerpt,
@@ -198,7 +198,7 @@
 .trace li p { width: 100%; }
 
 .dialog :is(button, a, summary):focus-visible {
-  outline: 2px solid #c4adff;
+  outline: 2px solid #edc994;
   outline-offset: 2px;
 }
 

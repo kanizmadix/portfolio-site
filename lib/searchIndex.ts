@@ -4,6 +4,7 @@
 // Nothing here ever calls out to a network or an LLM — it is plain client-side
 // full-text search (MiniSearch) over documents built from data/portfolio.ts.
 
+import { credentials } from "@/data/credentials";
 import portfolio from "@/data/portfolio";
 import MiniSearch from "minisearch";
 
@@ -42,12 +43,12 @@ function buildDocuments(): SearchDocument[] {
   });
 
   // --- About: certifications (one document per certification string) -------
-  portfolio.certifications.forEach((cert, i) => {
+  credentials.forEach(({ title, issuer, relevance }, i) => {
     docs.push({
       id: `cert-${i}`,
       section: "about",
       title: "Certification",
-      text: cert,
+      text: `${title}. ${issuer}. ${relevance}`,
     });
   });
 

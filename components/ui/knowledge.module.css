@@ -1,0 +1,91 @@
+.explorer {
+  --branch: color-mix(in srgb, var(--accent) 54%, transparent);
+  padding: clamp(.2rem, 1.5vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+
+.explorer label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: .55rem;
+}
+.explorer select {
+  width: min(100%, 32rem);
+  min-height: 2.85rem;
+  padding: .5rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--branch);
+  border-radius: .65rem;
+  text-overflow: ellipsis;
+}
+
+.tree {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  margin-top: 2rem;
+  --reach: clamp(1.15rem, 4vw, 4rem);
+}
+
+.tree svg { flex-shrink: 0; color: var(--accent); }
+.hub {
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border-radius: 1rem;
+  border: 1px solid var(--branch);
+  background: linear-gradient(135deg, #352d22, var(--surface));
+  position: relative;
+}
+.hub h3 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  font-weight: 550;
+  margin: .65rem 0;
+}
+.hub p { font-size: .94rem; color: var(--muted); line-height: 1.55; }
+.hub > span:last-of-type, .tree small {
+  display: block;
+  font: .74rem/1.55 var(--font-mono);
+  color: var(--accent);
+}
+.hub > span:last-of-type { margin-top: .75rem; }
+.hub a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .22rem; }
+
+.tree ul { padding-inline-start: var(--reach); }
+.tree li { position: relative; padding: .35rem 0 .35rem var(--reach); }
+.tree button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  gap: .8rem;
+  padding: .7rem 1rem;
+  background: var(--surface);
+  border-radius: .75rem;
+  border: 1px solid var(--line);
+  font-size: .92rem;
+}
+.tree button:hover, .tree button:focus-visible { border-color: var(--accent); }
+.hub::after, .tree li::before, .tree li::after {
+  position: absolute;
+  content: "";
+  background: var(--branch);
+}
+.hub::after, .tree li::after { width: var(--reach); height: 1px; top: 50%; }
+.hub::after { left: 100%; }
+.tree li::after { left: 0; }
+.tree li::before { width: 1px; left: 0; top: 0; bottom: 0; }
+.tree li:first-child::before { top: 50%; }
+.tree li:last-child::before { bottom: 50%; }
+@media (max-width: 42rem) {
+  .tree { grid-template-columns: minmax(0, 1fr); }
+  .tree ul { padding-inline-start: 1rem; }
+  .tree li:first-child::before { top: 0; }
+  .hub::after { display: none; }
+  .tree button { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tree button { transition: border-color .2s ease, transform .2s ease; }
+  .tree button:hover { transform: translateX(.2rem); }
+}

@@ -1,3 +1,5 @@
+import { credentials } from "./credentials";
+
 export const portfolioUrl = "https://kanizmadix.github.io/portfolio-site/";
 
 export interface Project {
@@ -52,15 +54,15 @@ const portfolio = {
 
   skills: [
     { name: "Python", category: "Programming" },
-    { name: "JavaScript / MERN", category: "Programming" },
+    { name: "JavaScript", category: "Programming" },
+    { name: "MERN stack", category: "Programming" },
     { name: "R", category: "Programming" },
     { name: "SQL", category: "Data" },
     { name: "Power BI", category: "Data" },
-    { name: "AWS Bedrock", category: "Cloud" },
-    { name: "AWS Lambda", category: "Cloud" },
-    { name: "AWS Step Functions", category: "Cloud" },
-    { name: "DynamoDB", category: "Cloud" },
-    { name: "AWS S3", category: "Cloud" },
+    { name: "SQLite", category: "Data" },
+    { name: "Amazon Web Services (AWS)", category: "Cloud" },
+    { name: "Docker", category: "Cloud" },
+    { name: "Anthropic Claude", category: "AI/ML" },
     { name: "Generative AI", category: "AI/ML" },
     { name: "Prompt Engineering", category: "AI/ML" },
     { name: "RAG", category: "AI/ML" },
@@ -77,7 +79,8 @@ const portfolio = {
     { name: "PyTorch", category: "Frameworks" },
     { name: "Scikit-Learn", category: "Frameworks" },
     { name: "FastAPI", category: "Frameworks" },
-    { name: "Pandas / NumPy", category: "Frameworks" },
+    { name: "Pandas", category: "Frameworks" },
+    { name: "NumPy", category: "Frameworks" },
   ] as SkillItem[],
 
   projects: [
@@ -159,11 +162,7 @@ const portfolio = {
         "Designed Generative Engine Optimisation (GEO) workflows transforming raw LLM outputs into actionable intelligence for product and business strategy.",
       ],
       skills: [
-        "AWS Bedrock",
-        "S3",
-        "Lambda",
-        "DynamoDB",
-        "Step Functions",
+        "AWS (Bedrock, S3, Lambda, DynamoDB, Step Functions)",
         "RAG",
         "IDP",
         "Prompt Engineering",
@@ -181,7 +180,7 @@ const portfolio = {
         "Contributed to IDP pipelines for extracting structured data from financial and logistics PDFs.",
         "Explored vector embeddings, FAISS-based similarity search, and context injection for production AI systems.",
       ],
-      skills: ["AWS S3", "Lambda", "DynamoDB", "Bedrock", "RAG", "Vector Embeddings", "IDP"],
+      skills: ["AWS (S3, Lambda, DynamoDB, Bedrock)", "RAG", "Vector Embeddings", "IDP"],
     },
     {
       title: "Industry 4.0 Transformation Intern",
@@ -211,14 +210,7 @@ const portfolio = {
     },
   ] as ExperienceItem[],
 
-  certifications: [
-    "AWS Solutions Architect Associate (2025–2028)",
-    "AWS Certified GenAI Developer – Professional",
-    "Claude Certified Architect – Professional",
-    "Claude Certified Architect – Foundations",
-    "AI Powered Business Analytics — NUS Singapore",
-    "IBM Certified Python Data Science Professional",
-  ],
+  certifications: credentials.map(({ title }) => title),
 
   education: [
     {
