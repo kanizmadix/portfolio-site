@@ -4,9 +4,9 @@
 // from the existing data is left out rather than guessed.
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import portfolio from "../data/portfolio";
+import portfolio, { portfolioUrl as SITE_URL } from "../data/portfolio";
+import { caseStudies, caseStudyPath } from "../data/case-studies";
 
-const SITE_URL = "https://kanizmadix.github.io/portfolio-site/";
 const PUBLIC_DIR = resolve(__dirname, "../public");
 
 const MONTHS: Record<string, string> = {
@@ -121,6 +121,9 @@ function buildLlmsTxt() {
 }
 
 function buildSitemap() {
+  const cases = caseStudies.map(({ slug }) =>
+    `  <url><loc>${new URL("." + caseStudyPath(slug), SITE_URL).href}</loc></url>`
+  ).join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -128,6 +131,7 @@ function buildSitemap() {
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+${cases}
 </urlset>
 `;
   writeFileSync(resolve(PUBLIC_DIR, "sitemap.xml"), xml);

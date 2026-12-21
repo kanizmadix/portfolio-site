@@ -1,3 +1,5 @@
+export const portfolioUrl = "https://kanizmadix.github.io/portfolio-site/";
+
 export interface Project {
   name: string;
   description: string;
