@@ -31,7 +31,11 @@ function FeaturedProjectTile({ project, study }: { project: Project; study: Case
       style={{ "--tile-accent": study.accent, "--tile-surface": study.surface } as CSSProperties}>
       <div>
         <p className={styles.featuredCategory}>{study.category}</p>
-        <h3 className={styles.featuredTitle}>{project.name}</h3>
+        <h3 className={styles.featuredTitle}>
+          <a href={project.link} aria-label={study.projectLinkLabel}>
+            {project.name}<ArrowUpRight aria-hidden="true" />
+          </a>
+        </h3>
       </div>
       <div className={styles.screenshot}>
         <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + screenshot.src}

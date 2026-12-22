@@ -106,6 +106,13 @@ const portfolio = {
       link: "https://kanizmadix.github.io/ai-sql-assistant/",
     },
     {
+      name: "Fieldnote",
+      description:
+        "An open-source daily news brief with up to three stories on AI, machine learning and data science. Search by keyword, filter editions by calendar date or subscribe via RSS.",
+      tech: ["Python", "JavaScript", "Canvas", "RSS", "GitHub Actions", "GitHub Pages"],
+      link: "https://kanizmadix.github.io/fieldnote-ai/",
+    },
+    {
       name: "Multi-Agent AI Planner",
       description:
         "3-agent orchestration (Planner → Executor → Validator) with live SSE streaming. Agents communicate via structured JSON; the frontend shows real-time progress.",

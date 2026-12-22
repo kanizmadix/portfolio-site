@@ -8,7 +8,7 @@ I'm a Generative AI Engineer with hands-on experience designing and deploying LL
 
 - [About](https://kanizmadix.github.io/portfolio-site/#about) — background, certifications, education
 - [Skills](https://kanizmadix.github.io/portfolio-site/#skills) — core stack (cloud, data, GenAI & agent engineering) plus frontend/other tooling
-- [Projects](https://kanizmadix.github.io/portfolio-site/#projects) — 9 shipped AI/data projects
+- [Projects](https://kanizmadix.github.io/portfolio-site/#projects) — 10 shipped AI/data projects
 - [Publications](https://kanizmadix.github.io/portfolio-site/#publications) — written work
 - [Experience](https://kanizmadix.github.io/portfolio-site/#experience) — work history
 - [Contact](https://kanizmadix.github.io/portfolio-site/#contact) — kanishk0070@gmail.com

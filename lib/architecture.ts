@@ -25,6 +25,12 @@ export interface ProjectArchitecture {
 type Stage = Pick<ArchNode, "label" | "kind" | "note">;
 
 const PROJECT_FLOWS: Record<string, Stage[]> = {
+  Fieldnote: [
+    { label: "Collect stories", kind: "api", note: "A scheduled GitHub Actions job checks publisher feeds and news pages for articles from the last 48 hours." },
+    { label: "Choose the brief", kind: "compute", note: "Python checks for repeated links and similar headlines, then ranks stories by recency, measurable results and topic variety." },
+    { label: "Publish", kind: "storage", note: "GitHub Pages serves the RSS feed and a JSON archive. If no fresh story qualifies, the previous edition stays available." },
+    { label: "Find a story", kind: "interface", note: "The browser filters the archive by keyword and edition date. Bookmarks stay on the reader’s device." },
+  ],
   "Multi-Agent AI Planner": [
     { label: "Planner", kind: "model", note: "The Planner breaks a task into steps and passes the plan to the Executor as structured JSON." },
     { label: "Executor", kind: "compute", note: "The Executor carries out the plan. Server-sent events show progress in the frontend as the agents work." },

@@ -80,6 +80,26 @@ export const caseStudies: CaseStudy[] = [
       caption: "The five products with the lowest stock in the sample SQLite database, using a preset SQL response.",
     },
   },
+  {
+    projectName: "Fieldnote",
+    slug: "fieldnote",
+    category: "AI & data news",
+    workflow: "Sources → Daily brief → Archive",
+    accent: "#ffbc8f",
+    surface: "#2c201e",
+    lead: "Catch up on AI and data science in three stories or fewer, then find an earlier story by keyword or date.",
+    challenge: "A model launch can appear in several feeds on the same morning. Days later, a reader might remember only a name like Opus or the date they saw it. A short daily brief needs a way back to the original reporting.",
+    approach: "I built a Python collector that checks nine sources and selects recent stories from different publishers. Each edition pairs short notes with original animated covers and links to the sources. Readers can search the archive, filter by edition date on a calendar, save stories locally or follow the RSS feed.",
+    projectLinkLabel: "Open Fieldnote",
+    repository: "https://github.com/kanizmadix/fieldnote-ai",
+    screenshot: {
+      src: "/projects/fieldnote.webp",
+      width: 1200,
+      height: 940,
+      alt: "Fieldnote’s daily brief with search, a date filter and three illustrated AI news stories.",
+      caption: "The daily edition brings together three publishers, with a direct link to each original story.",
+    },
+  },
 ];
 
 export function caseStudyPath(slug: string) {
