@@ -54,7 +54,7 @@ const PROJECT_FLOWS: Record<string, Stage[]> = {
     { label: "Export data", kind: "response", note: "Results can be exported to Excel or CSV for further analysis." },
   ],
   "Movie Recommendation System": [
-    { label: "Film data", kind: "storage", note: "The TMDB 5000 dataset supplies plot summaries, genres, keywords, cast, and production credits." },
+    { label: "Film data", kind: "storage", note: "A daily GitHub Actions job checks recent Wikidata listings. Optional TMDB 5000 files add plots, keywords, cast and production credits." },
     { label: "Compare features", kind: "model", note: "The app uses cosine similarity to compare the selected film with others across different metadata features." },
     { label: "Film picks", kind: "response", note: "The Streamlit app groups similar films by the features they share." },
   ],

@@ -136,8 +136,8 @@ const portfolio = {
     {
       name: "Movie Recommendation System",
       description:
-        "A Streamlit app that finds similar films by plot, genre, keywords, cast, and production companies using the TMDB 5000 dataset.",
-      tech: ["Python", "Streamlit", "Scikit-Learn", "Pandas", "TMDB"],
+        "Find films with similar genres and directors in a catalogue checked daily against Wikidata. Recommendations work offline without an API key.",
+      tech: ["Python", "Streamlit", "Scikit-Learn", "Pandas", "Wikidata", "TMDB"],
       link: "https://github.com/kanizmadix/Movie-Recommender-System-master",
     },
     {

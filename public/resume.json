@@ -279,12 +279,13 @@
     },
     {
       "name": "Movie Recommendation System",
-      "description": "A Streamlit app that finds similar films by plot, genre, keywords, cast, and production companies using the TMDB 5000 dataset.",
+      "description": "Find films with similar genres and directors in a catalogue checked daily against Wikidata. Recommendations work offline without an API key.",
       "keywords": [
         "Python",
         "Streamlit",
         "Scikit-Learn",
         "Pandas",
+        "Wikidata",
         "TMDB"
       ],
       "url": "https://github.com/kanizmadix/Movie-Recommender-System-master"
