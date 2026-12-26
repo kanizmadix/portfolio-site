@@ -4,10 +4,6 @@ import portfolio from "@/data/portfolio";
 import cards from "./credentials.module.css";
 import styles from "./profile.module.css";
 
-const credentialDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-});
-
 const stats = [
   { value: "1+", label: "Years at AIVAR" },
   { value: portfolio.projects.length, label: "Projects featured" },
@@ -39,7 +35,7 @@ export default function About() {
         <section aria-labelledby="certifications" className={cards.certifications}>
           <h3 id="certifications" className={styles.subheading}>Certifications</h3>
           <ul className={cards.grid}>
-            {credentials.map(({ title, issuer, image, issuerLogo, relevance, issued, expires, url }) => (
+            {credentials.map(({ title, issuer, image, issuerLogo, relevance }) => (
               <li key={title} className={cards.card}>
                 <div className={cards.artwork} data-logo={issuerLogo} data-image={image}>
                   <Image
@@ -53,15 +49,6 @@ export default function About() {
                   <p className={cards.issuer}>{issuer}</p>
                   <h4>{title}</h4>
                   <p className={cards.relevance}>{relevance}</p>
-                  {url && issued && expires && (
-                    <div className={cards.verification}>
-                      <span>
-                        Issued <time dateTime={issued}>{credentialDate.format(new Date(issued))}</time>
-                        {" · "}Expires <time dateTime={expires}>{credentialDate.format(new Date(expires))}</time>
-                      </span>
-                      <a href={url} aria-label={`Verify ${title} on Credly`}>Verify on Credly</a>
-                    </div>
-                  )}
                 </div>
               </li>
             ))}
