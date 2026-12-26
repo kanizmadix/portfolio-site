@@ -42,7 +42,7 @@ function buildGraph() {
 
   const concepts: Record<string, string[]> = {
     "SQL Assistant": ["SQL", "Generative AI"],
-    "Multi-Agent AI Planner": ["AI Agents", "Agentic Workflows"],
+    "Multi-Agent AI Planner": ["AI Agents", "Agentic Workflows", "Multi-Agent Orchestration"],
     "RAG Document Q&A": ["RAG", "LLM Pipelines"],
     "AI Résumé Generator": ["Generative AI"],
     OpenTrails: ["Generative AI"],
@@ -67,14 +67,14 @@ function buildGraph() {
     add({ label: role.title + " · " + role.company, kind: "Role", href: "#experience", detail: role.period }, related);
   }
 
-  for (const { title: label, relevance } of credentials) {
-    const related = [];
+  for (const { title: label, relevance, skills, url } of credentials) {
+    const related = [...(skills ?? [])];
     if (label.includes("AWS")) related.push(aws);
     if (label.includes("Claude")) related.push("Anthropic Claude");
     if (/GenAI|Generative AI/.test(label)) related.push("Generative AI");
     if (label.includes("Python")) related.push("Python");
     if (label.includes("Analytics")) related.push("Data & analytics");
-    add({ label, kind: "Credential", href: "#certifications", detail: relevance }, related);
+    add({ label, kind: "Credential", href: url ?? "#certifications", detail: relevance }, related);
   }
   for (const publication of portfolio.publications) {
     add({ label: publication.title, kind: "Writing", href: "#publications" },

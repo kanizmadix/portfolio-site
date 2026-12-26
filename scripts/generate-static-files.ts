@@ -77,7 +77,7 @@ function buildResumeJson() {
       name: category,
       keywords: portfolio.skills.filter((s) => s.category === category).map((s) => s.name),
     })),
-    certificates: credentials.map(({ title, issuer }) => ({ name: title, issuer })),
+    certificates: credentials.map(({ title, issuer, issued, url }) => ({ name: title, issuer, date: issued, url })),
     publications: portfolio.publications.map((p) => ({ name: p.title })),
     projects: portfolio.projects.map((p) => ({
       name: p.name,

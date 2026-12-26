@@ -8,7 +8,7 @@ import {
 import {
   BarChart3, Bot, BrainCircuit, Braces, Cloud, Code2, Database,
   FileSearch, Layers3, Library, MessageSquareText, Network, ScanText, Server,
-  Settings2, Workflow,
+  Activity, Gauge, ListChecks, Settings2, ShieldCheck, Siren, Workflow,
 } from "lucide-react";
 import type { SkillItem } from "@/data/portfolio";
 
@@ -33,6 +33,14 @@ const PowerBI: IconType = ({ size, ...props }) => (
 const marks: Record<string, [IconType, string]> = {
   [aws]: [FaAws, "#ffb452"],
   "Anthropic Claude": [SiClaude, "#ee9473"],
+  "Claude API Integration": [SiClaude, "#ee9473"],
+  "MCP Server Development": [SiModelcontextprotocol, "#f6f4ec"],
+  "Multi-Agent Orchestration": [Network, "#c1b0ed"],
+  "AI Agent Security": [ShieldCheck, "#69d6bf"],
+  "LLM Evaluation": [ListChecks, "#edc994"],
+  "LLM Observability": [Activity, "#91cde0"],
+  "Cost & Latency Optimization": [Gauge, "#edc994"],
+  "AI Incident Response": [Siren, "#ee9473"],
   Docker: [SiDocker, "#6ebcff"],
   FastAPI: [SiFastapi, "#69d6bf"],
   JavaScript: [SiJavascript, "#f7df1e"],

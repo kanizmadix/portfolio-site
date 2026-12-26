@@ -138,7 +138,15 @@
         "Model Context Protocol (MCP)",
         "Agentic Workflows",
         "Harness Engineering",
-        "Context Engineering"
+        "Context Engineering",
+        "Claude API Integration",
+        "MCP Server Development",
+        "Multi-Agent Orchestration",
+        "AI Agent Security",
+        "LLM Evaluation",
+        "LLM Observability",
+        "Cost & Latency Optimization",
+        "AI Incident Response"
       ]
     },
     {
@@ -169,6 +177,18 @@
     {
       "name": "Claude Certified Architect – Foundations",
       "issuer": "Anthropic"
+    },
+    {
+      "name": "Claude Certified Developer – Professional",
+      "issuer": "Anthropic",
+      "date": "2026-12-25",
+      "url": "https://www.credly.com/badges/ba293f9d-8d26-4831-967a-e98cb0272f97"
+    },
+    {
+      "name": "Claude Certified Developer – Foundations",
+      "issuer": "Anthropic",
+      "date": "2026-12-26",
+      "url": "https://www.credly.com/badges/455807ac-ec60-4536-b1b4-99f19f0505df"
     },
     {
       "name": "AI Powered Business Analytics — NUS Singapore",
